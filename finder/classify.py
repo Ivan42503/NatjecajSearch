@@ -33,11 +33,12 @@ NON_IT_SOFTWARE_STEMS = [
 NON_IT_EXCLUDE_STEMS = ["oprem", "paket"]
 MAINTENANCE_STEMS = ["održavanj", "podršk"]
 LICENCE_STEMS = ["licenc", "pretplat", "produljenj", "najam", "najm"]
-EXCLUDE_STEMS = ["unos podataka", "skenir", ("digitalizacij", "arhiv"), "helpdesk",
-                 "penetracijsk", "revizij", "audit", "kibernet", "vatrozid", " edr ",
-                 "phishing", "pishing", ("sigurnosn", "operativn")]
+EXCLUDE_STEMS = ["helpdesk", "penetracijsk", "vatrozid", " edr ", "phishing", "pishing",
+                 ("sigurnosn", "operativn")]
 EXCLUDE_UNLESS_DEV = ["hosting", "savjetovanj"]
-EXCLUDE_UNLESS_ACTION = ["sigurnosn"]
+# Not development on their own, but "Izrada aplikacije za skeniranje računa" is.
+EXCLUDE_UNLESS_ACTION = ["sigurnosn", "unos podataka", "skenir", ("digitalizacij", "arhiv"),
+                         "revizij", "audit", "kibernet"]
 
 
 @dataclass

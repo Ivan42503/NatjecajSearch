@@ -25,7 +25,7 @@ Sve je besplatno: GitHub Actions + Telegram, bez plaćenih servisa.
    git push -u origin main
    ```
 2. U repozitoriju: **Settings → Secrets and variables → Actions → New repository secret** — dodaj `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`.
-3. **Actions → finder → Run workflow** za prvo pokretanje. Prvi put šalje sve trenutno otvorene IT natječaje iz zadnjih 30 dana, poslije samo nove.
+3. **Actions → finder → Run workflow** za prvo pokretanje. Prvi put šalje sve još otvorene IT natječaje objavljene u zadnjih 120 dana, poslije samo nove.
 
 Bot se zatim sam pokreće svaki sat; statistika cijena osvježava se ponedjeljkom (workflow `prices`). Besplatnih minuta na GitHubu ima dovoljno (oko 1 minuta po pokretanju).
 

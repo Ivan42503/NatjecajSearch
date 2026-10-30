@@ -22,7 +22,7 @@ from finder.state import State
 from finder.telegram import send_message
 
 GRIDS = [("TendersAll", "tender"), ("TendersSimple", "tender"), ("PriorConsultationsAll", "consultation")]
-FIRST_RUN_LOOKBACK = timedelta(days=30)
+FIRST_RUN_LOOKBACK = timedelta(days=120)  # open procedures can run long after publication
 OVERLAP = timedelta(hours=6)  # EOJN sometimes publishes with a delay
 INVITE_ONLY = "pozivom odabranim"  # closed simple procurement — not open to us
 CHANGE_TEXT_MAX = 600
@@ -36,7 +36,7 @@ def _details(client, t: Tender) -> NoticeDetails | None:
         return None  # a message without details beats no message
 
 
-def _send_tenders(client, state: State, stats: dict, send, now: datetime, since: datetime) -> int:
+def _send_tenders(client, state: State, stats: dict, send, now: datetime, since: datetime, save) -> int:
     count = 0
     seen = set()
     for grid, kind in GRIDS:
@@ -55,11 +55,12 @@ def _send_tenders(client, state: State, stats: dict, send, now: datetime, since:
             price = suggest_price(stats, t.cpv, t.estimated_value)
             send(format_tender(t, verdict, details, price, now, early["url"] if early else None))
             state.mark_sent(t, now)
+            save()
             count += 1
     return count
 
 
-def _send_notices(client, state: State, send, now: datetime, since: datetime) -> int:
+def _send_notices(client, state: State, send, now: datetime, since: datetime, save) -> int:
     count = 0
     for row in client.iter_recent("TenderNotices", "PublishDate", since):
         short = (row.get("DocumentTypeShortName") or "").strip()
@@ -70,6 +71,7 @@ def _send_notices(client, state: State, send, now: datetime, since: datetime) ->
                 text = (row.get("ModificationDescription") or "")[:CHANGE_TEXT_MAX]
                 send(format_change(entry["name"], entry["url"], text))
                 state.mark_key(key, now)
+                save()
                 count += 1
         elif short == "F01":
             key = f"pin:{row['Id']}"
@@ -82,17 +84,19 @@ def _send_notices(client, state: State, send, now: datetime, since: datetime) ->
                        published=parse_date(row.get("PublishDate")), plan_item_id=None)
             send(format_tender(t, verdict, None, None, now))
             state.mark_key(key, now, name=t.name, url=t.url)
+            save()
             count += 1
     return count
 
 
-def run_once(client, state: State, stats: dict, send, now: datetime) -> int:
+def run_once(client, state: State, stats: dict, send, now: datetime, save=lambda: None) -> int:
+    """`save` runs after every sent message so a killed job doesn't resend them."""
     if not state.initialized or state.last_run is None:
         since = now - FIRST_RUN_LOOKBACK
     else:
         since = state.last_run - OVERLAP
-    count = _send_tenders(client, state, stats, send, now, since)
-    count += _send_notices(client, state, send, now, since)
+    count = _send_tenders(client, state, stats, send, now, since, save)
+    count += _send_notices(client, state, send, now, since, save)
     state.initialized = True
     state.last_run = now
     state.prune(now)
@@ -126,7 +130,8 @@ def main(argv=None) -> int:
         send = lambda html: send_message(token, chat_id, html)
 
     try:
-        count = run_once(EojnClient(), state, stats, send, croatian_now())
+        save = (lambda: None) if args.dry_run else (lambda: state.save(args.state))
+        count = run_once(EojnClient(), state, stats, send, croatian_now(), save)
     except Exception as exc:
         traceback.print_exc()
         if args.dry_run:

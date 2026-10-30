@@ -64,10 +64,10 @@ def test_skips_non_it_expired_and_invite_only():
     assert go(client)[0] == []
 
 
-def test_first_run_looks_back_30_days_then_since_last_run():
+def test_first_run_looks_back_120_days_then_since_last_run():
     client = FakeClient()
     _, state = go(client)
-    assert client.since[0][1] == NOW - timedelta(days=30)
+    assert client.since[0][1] == NOW - timedelta(days=120)
     client.since.clear()
     run_once(client, state, {}, [].append, NOW + timedelta(hours=1))
     assert client.since[0][1] == NOW - timedelta(hours=6)
@@ -146,3 +146,11 @@ def test_main_requires_telegram_env(tmp_path, monkeypatch):
 def test_croatian_now_is_naive_local_time():
     now = run.croatian_now()
     assert now.tzinfo is None and abs((now - datetime.now()).total_seconds()) < 3 * 3600
+
+
+def test_state_saved_after_each_send():
+    saves = []
+    state = State()
+    client = FakeClient({"TendersAll": [row(id=1), row(id=2)]})
+    run_once(client, state, {}, [].append, NOW, save=lambda: saves.append(len(state.sent)))
+    assert saves[:2] == [1, 2]

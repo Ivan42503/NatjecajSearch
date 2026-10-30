@@ -47,6 +47,12 @@ CASES = [
     ("Nadogradnja programskog sustava za trajni nadzor kvalitete električne energije", "71300000", True, [LABEL_CHECK]),
     ("Nabava GIS aplikacije", "71242000", True, [LABEL_CHECK]),
     ("Reimplementacija Bolničkog informacijskog sustava - Faza 3", "72000000", True, []),
+    # Final review: exclusion words must not drop real development work.
+    ("Razvoj informacijskog sustava za unutarnju reviziju", "72262000", True, []),
+    ("Izrada platforme za kibernetičku sigurnost", "72262000", True, []),
+    ("Izrada mobilne aplikacije za skeniranje računa", "72262000", True, []),
+    ("Izrada aplikacije za praćenje revizijskih nalaza", "72212000", True, []),
+    ("Usluge revizije informacijskog sustava", "72000000", False, []),
 ]
 
 
