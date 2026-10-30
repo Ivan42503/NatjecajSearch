@@ -28,7 +28,7 @@ def _when(t: Tender, now: datetime) -> str:
 
 
 def format_tender(t: Tender, v: Verdict, d: NoticeDetails | None, p: PriceSuggestion | None,
-                  now: datetime, early_link_url: str | None = None) -> str:
+                  now: datetime, early_link_url: str | None = None, summary: str | None = None) -> str:
     icon = "🔔" if t.kind == "tender" else "📣"
     name = escape(t.name)
     if v.favourite:
@@ -39,6 +39,8 @@ def format_tender(t: Tender, v: Verdict, d: NoticeDetails | None, p: PriceSugges
         info.append(euro(t.estimated_value))
     info.append(_when(t, now))
     lines = [f"{icon} <b>{name}</b>", " · ".join(info)]
+    if summary:
+        lines.append(f"📝 {escape(summary)}")
     if p is not None and t.estimated_value:
         lines.append(f"💶 Ponuda: ~{euro(p.amount)}")
     warnings = [escape(label) for label in v.labels]

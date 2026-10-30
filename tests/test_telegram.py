@@ -48,3 +48,9 @@ def test_error_raises_with_description():
     s = FakeSession([Resp(400, {"ok": False, "description": "Bad Request: chat not found"})])
     with pytest.raises(RuntimeError, match="chat not found"):
         send_message("TOK", "-100", "x", session=s)
+
+
+def test_silent_disables_notification():
+    s = FakeSession([Resp(200, {"ok": True})])
+    send_message("TOK", "-100", "x", session=s, silent=True)
+    assert s.posts[0][1]["disable_notification"] is True

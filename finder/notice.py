@@ -27,7 +27,7 @@ class NoticeDetails:
     requirements: list[str] = field(default_factory=list)
 
 
-def _text(raw: str) -> str:
+def plain_text(raw: str) -> str:
     raw = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
 
@@ -77,7 +77,7 @@ def _requirements(text: str) -> list[str]:
 
 
 def parse_notice_html(raw: str) -> NoticeDetails:
-    text = _text(raw)
+    text = plain_text(raw)
     return NoticeDetails(
         description=_description(text),
         criterion=_criterion(text),

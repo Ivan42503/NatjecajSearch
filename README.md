@@ -31,6 +31,17 @@ Bot se zatim sam pokreće svaki sat; statistika cijena osvježava se ponedjeljko
 
 Ako EOJN promijeni stranicu i dohvat prestane raditi, stiže jedna poruka „FinderNatječaj ne radi“.
 
+Zvoni samo za ⭐ AI projekte (asistenti, agenti, chatbotovi, umjetna inteligencija); ostale poruke stižu tiho.
+
+### 3. AI sažetak (neobavezno, plaća se)
+
+Uz ključ bot pročita obavijest o nadmetanju i u poruku doda redak 📝 s dvije rečenice o tome što naručitelj traži.
+
+1. Na https://platform.claude.com napravi račun, uplati kredit (npr. 5 $) i u **API Keys** napravi ključ.
+2. Na GitHubu dodaj tajnu `ANTHROPIC_API_KEY` (isto mjesto kao Telegram tajne).
+
+Bez ključa sve radi kao i prije, samo bez retka 📝. Trošak je oko 3–4 centa po natječaju (model `claude-opus-5-5`, u `finder/summary.py`).
+
 ## Lokalno
 
 ```

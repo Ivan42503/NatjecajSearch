@@ -92,3 +92,8 @@ def test_favourite_is_starred():
 def test_favourite_early_notice_is_starred():
     msg = format_tender(umag(kind="consultation"), Verdict(True, favourite=True), None, None, NOW)
     assert msg.startswith("⭐📣 <b>AI · ")
+
+
+def test_summary_line_after_info():
+    msg = format_tender(umag(), Verdict(True), None, PRICE, NOW, summary="Traže <AI> agenta.")
+    assert msg.split("\n")[2] == "📝 Traže &lt;AI&gt; agenta."

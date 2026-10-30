@@ -40,10 +40,22 @@ class FakeClient:
         return NOTICE_HTML
 
 
-def go(client, state=None, stats=None):
+class Outbox(list):
+    """Collects sent messages; `silent` remembers which ones were sent without a sound."""
+
+    def __init__(self):
+        super().__init__()
+        self.silent = []
+
+    def __call__(self, html, silent=False):
+        self.append(html)
+        self.silent.append(silent)
+
+
+def go(client, state=None, stats=None, summarize=None):
     state = state or State()
-    out = []
-    run_once(client, state, stats or {}, out.append, NOW)
+    out = Outbox()
+    run_once(client, state, stats or {}, out, NOW, summarize=summarize)
     return out, state
 
 
@@ -128,10 +140,11 @@ class BrokenClient:
 def test_main_alerts_once_on_failure(tmp_path, monkeypatch):
     sent = []
     monkeypatch.setattr(run, "EojnClient", BrokenClient)
-    monkeypatch.setattr(run, "send_message", lambda token, chat, html: sent.append(html))
+    monkeypatch.setattr(run, "send_message", lambda token, chat, html, silent=False: sent.append(html))
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "c")
     argv = ["--state", str(tmp_path / "state.json"), "--prices", str(tmp_path / "none.json")]
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     assert run.main(argv) == 1
     assert run.main(argv) == 1
     assert len(sent) == 1 and "ne radi" in sent[0]
@@ -152,7 +165,7 @@ def test_state_saved_after_each_send():
     saves = []
     state = State()
     client = FakeClient({"TendersAll": [row(id=1), row(id=2)]})
-    run_once(client, state, {}, [].append, NOW, save=lambda: saves.append(len(state.sent)))
+    run_once(client, state, {}, Outbox(), NOW, save=lambda: saves.append(len(state.sent)))
     assert saves[:2] == [1, 2]
 
 
@@ -168,3 +181,29 @@ def test_skips_finished_or_cancelled_procedures():
     client = FakeClient({"TendersAll": [row(id=1, deadline=None, status="Završen postupak"),
                                         row(id=2, deadline=None, status="Poništen")]})
     assert go(client)[0] == []
+
+
+def test_only_favourites_ring():
+    client = FakeClient({"TendersAll": [row(id=1), row(id=2, name="Izrada AI asistenta za građane")]})
+    out, _ = go(client)
+    assert out.silent == [True, False]
+
+
+def test_summary_from_notice_document():
+    seen = []
+    out, _ = go(FakeClient({"TendersAll": [row()]}), summarize=lambda html: seen.append(html) or "Traže registre.")
+    assert seen == [NOTICE_HTML] and "📝 Traže registre." in out[0]
+
+
+def test_summary_failure_still_sends():
+    def boom(html):
+        raise RuntimeError("API ne radi")
+    out, _ = go(FakeClient({"TendersAll": [row()]}), summarize=boom)
+    assert len(out) == 1 and "📝" not in out[0]
+
+
+def test_no_summary_for_consultations():
+    seen = []
+    go(FakeClient({"PriorConsultationsAll": [row(id=7, deadline=None, closing="2026-11-06T00:00:00")]}),
+       summarize=lambda html: seen.append(html) or "x")
+    assert seen == []

@@ -29,7 +29,15 @@ CLOSED_STATUS = ("Završen", "Poništen", "Obustavljen")  # old procedures often
 CHANGE_TEXT_MAX = 600
 
 
-def _send_tenders(client, state: State, stats: dict, send, now: datetime, since: datetime, save) -> int:
+def _summary(client, t: Tender, summarize) -> str | None:
+    try:
+        dms_id = client.notice_dms_id(t.id)
+        return summarize(client.document_html(dms_id)) if dms_id else None
+    except Exception:
+        return None  # a message without a summary beats no message
+
+def _send_tenders(client, state: State, stats: dict, send, now: datetime, since: datetime, save,
+                  summarize) -> int:
     count = 0
     seen = set()
     for grid, kind in GRIDS:
@@ -47,7 +55,9 @@ def _send_tenders(client, state: State, stats: dict, send, now: datetime, since:
                 continue
             early = state.find_by_plan_item(t.plan_item_id) if kind == "tender" else None
             price = suggest_price(stats, t.cpv, t.estimated_value)
-            send(format_tender(t, verdict, None, price, now, early["url"] if early else None))
+            summary = _summary(client, t, summarize) if summarize and kind == "tender" else None
+            send(format_tender(t, verdict, None, price, now, early["url"] if early else None, summary),
+                 silent=not verdict.favourite)
             state.mark_sent(t, now)
             save()
             count += 1
@@ -63,7 +73,7 @@ def _send_notices(client, state: State, send, now: datetime, since: datetime, sa
             entry = state.sent.get(f"tender:{row.get('TenderId')}")
             if entry and not state.has_key(key):
                 text = (row.get("ModificationDescription") or "")[:CHANGE_TEXT_MAX]
-                send(format_change(entry["name"], entry["url"], text))
+                send(format_change(entry["name"], entry["url"], text), silent=True)
                 state.mark_key(key, now)
                 save()
                 count += 1
@@ -76,20 +86,21 @@ def _send_notices(client, state: State, send, now: datetime, since: datetime, sa
                        contracting_body=row.get("ContractingBody") or "", estimated_value=None, cpv="",
                        cpv_label="", deadline=None, procedure="Prethodna informacijska obavijest",
                        published=parse_date(row.get("PublishDate")), plan_item_id=None)
-            send(format_tender(t, verdict, None, None, now))
+            send(format_tender(t, verdict, None, None, now), silent=not verdict.favourite)
             state.mark_key(key, now, name=t.name, url=t.url)
             save()
             count += 1
     return count
 
 
-def run_once(client, state: State, stats: dict, send, now: datetime, save=lambda: None) -> int:
-    """`save` runs after every sent message so a killed job doesn't resend them."""
+def run_once(client, state: State, stats: dict, send, now: datetime, save=lambda: None, summarize=None) -> int:
+    """`send(html, silent=False)` delivers one message; `save` runs after every sent message so a killed
+    job doesn't resend them; `summarize(notice_html)` is the optional AI summary."""
     if not state.initialized or state.last_run is None:
         since = now - FIRST_RUN_LOOKBACK
     else:
         since = state.last_run - OVERLAP
-    count = _send_tenders(client, state, stats, send, now, since, save)
+    count = _send_tenders(client, state, stats, send, now, since, save, summarize)
     count += _send_notices(client, state, send, now, max(since, now - NOTICES_MAX_LOOKBACK), save)
     state.initialized = True
     state.last_run = now
@@ -121,11 +132,17 @@ def main(argv=None) -> int:
         if not token or not chat_id:
             print("Nedostaju TELEGRAM_BOT_TOKEN i/ili TELEGRAM_CHAT_ID.", file=sys.stderr)
             return 2
-        send = lambda html: send_message(token, chat_id, html)
+        send = lambda html, silent=False: send_message(token, chat_id, html, silent=silent)
+    summarize = None
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        import anthropic
+        from finder.summary import summarize as summarize_notice
+        ai = anthropic.Anthropic()
+        summarize = lambda notice_html: summarize_notice(notice_html, ai)
 
     try:
         save = (lambda: None) if args.dry_run else (lambda: state.save(args.state))
-        count = run_once(EojnClient(), state, stats, send, croatian_now(), save)
+        count = run_once(EojnClient(), state, stats, send, croatian_now(), save, summarize)
     except Exception as exc:
         traceback.print_exc()
         if args.dry_run:
