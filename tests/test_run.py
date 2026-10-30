@@ -5,6 +5,7 @@ import pytest
 
 import finder.run as run
 from finder.eojn import EojnError
+from finder.models import Tender
 from finder.run import run_once
 from finder.state import State
 
@@ -207,3 +208,26 @@ def test_no_summary_for_consultations():
     go(FakeClient({"PriorConsultationsAll": [row(id=7, deadline=None, closing="2026-11-06T00:00:00")]}),
        summarize=lambda html: seen.append(html) or "x")
     assert seen == []
+
+
+def test_preview_sends_newest_n_and_keeps_state():
+    state = State()
+    state.mark_sent(Tender.from_grid_row(row(id=1), "tender"), NOW)
+    client = FakeClient({"TendersAll": [row(id=1), row(id=2), row(id=3)]})
+    out = Outbox()
+    assert run.preview(client, {}, out, NOW, n=2) == 2
+    assert len(out) == 2 and all(m.startswith("TEST PORUKA\n") for m in out)
+    assert "tender-eo/1" in out[0] and "tender-eo/2" in out[1]
+    assert not state.was_sent("tender", 2)
+
+
+def test_main_test_mode_does_not_touch_state(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setattr(run, "EojnClient", lambda: FakeClient({"TendersAll": [row(id=1), row(id=2), row(id=3)]}))
+    monkeypatch.setattr(run, "send_message", lambda token, chat, html, silent=False: sent.append(html))
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "c")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    argv = ["--test", "2", "--state", str(tmp_path / "state.json"), "--prices", str(tmp_path / "none.json")]
+    assert run.main(argv) == 0
+    assert len(sent) == 2 and not (tmp_path / "state.json").exists()

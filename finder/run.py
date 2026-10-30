@@ -1,6 +1,6 @@
 """One polling pass: find new IT tenders on EOJN and send them to Telegram.
 
-Usage: python -m finder.run [--dry-run] [--state data/state.json] [--prices data/price_stats.json]
+Usage: python -m finder.run [--dry-run] [--test N] [--state data/state.json] [--prices data/price_stats.json]
 """
 
 import argparse
@@ -27,6 +27,11 @@ OVERLAP = timedelta(hours=6)  # EOJN sometimes publishes with a delay
 INVITE_ONLY = "pozivom odabranim"  # closed simple procurement — not open to us
 CLOSED_STATUS = ("Završen", "Poništen", "Obustavljen")  # old procedures often have no deadline
 CHANGE_TEXT_MAX = 600
+PREVIEW_LOOKBACK = timedelta(days=30)
+
+
+class _Enough(Exception):
+    pass
 
 
 def _summary(client, t: Tender, summarize) -> str | None:
@@ -108,6 +113,23 @@ def run_once(client, state: State, stats: dict, send, now: datetime, save=lambda
     return count
 
 
+def preview(client, stats: dict, send, now: datetime, n: int = 2, summarize=None) -> int:
+    """Send the newest `n` matching tenders as test messages, ignoring and not touching the state."""
+    sent = []
+
+    def limited(html, silent=False):
+        send("TEST PORUKA\n" + html, silent=silent)
+        sent.append(html)
+        if len(sent) >= n:
+            raise _Enough
+
+    try:
+        _send_tenders(client, State(), stats, limited, now, now - PREVIEW_LOOKBACK, lambda: None, summarize)
+    except _Enough:
+        pass
+    return len(sent)
+
+
 def croatian_now() -> datetime:
     # EOJN dates are Croatian local time without offset; GitHub runners run in UTC.
     return datetime.now(ZoneInfo("Europe/Zagreb")).replace(tzinfo=None, microsecond=0)
@@ -116,6 +138,7 @@ def croatian_now() -> datetime:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="ispiši poruke umjesto slanja, ne spremaj stanje")
+    parser.add_argument("--test", type=int, metavar="N", help="pošalji zadnjih N natječaja kao test, bez pamćenja")
     parser.add_argument("--state", default="data/state.json")
     parser.add_argument("--prices", default="data/price_stats.json")
     args = parser.parse_args(argv)
@@ -139,6 +162,11 @@ def main(argv=None) -> int:
         from finder.summary import summarize as summarize_notice
         ai = anthropic.Anthropic()
         summarize = lambda notice_html: summarize_notice(notice_html, ai)
+
+    if args.test:
+        count = preview(EojnClient(), stats, send, croatian_now(), args.test, summarize)
+        print(f"Poslano test poruka: {count}")
+        return 0
 
     try:
         save = (lambda: None) if args.dry_run else (lambda: state.save(args.state))
