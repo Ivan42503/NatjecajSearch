@@ -26,6 +26,7 @@ FIRST_RUN_LOOKBACK = timedelta(days=120)  # open procedures can run long after p
 NOTICES_MAX_LOOKBACK = timedelta(days=30)  # ~400 notices/day; changes only matter for tenders we sent
 OVERLAP = timedelta(hours=6)  # EOJN sometimes publishes with a delay
 INVITE_ONLY = "pozivom odabranim"  # closed simple procurement — not open to us
+CLOSED_STATUS = ("Završen", "Poništen", "Obustavljen")  # old procedures often have no deadline
 CHANGE_TEXT_MAX = 600
 
 
@@ -47,6 +48,8 @@ def _send_tenders(client, state: State, stats: dict, send, now: datetime, since:
                 continue
             seen.add((kind, t.id))
             if (t.deadline and t.deadline < now) or INVITE_ONLY in t.procedure:
+                continue
+            if (row.get("TenderStatus") or "").startswith(CLOSED_STATUS):
                 continue
             verdict = classify(t.name, t.cpv)
             if not verdict.send:

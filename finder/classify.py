@@ -10,7 +10,8 @@ from dataclasses import dataclass, field
 LABEL_CHECK = "provjeri"
 LABEL_INCUMBENT = "održavanje postojećeg sustava — vjerojatno ga može dobiti samo dosadašnji dobavljač"
 
-NEVER_CPV = ("30", "32")  # computers/office equipment, telecom equipment
+# computers/office equipment, telecom equipment; inside 48: servers, public-address systems, security packages
+NEVER_CPV = ("30", "32", "4882", "4895", "4873")
 EXCLUDED_IT_CPV = ("7231", "72224", "72411", "72412", "72415", "72417", "72253", "727", "728", "729")
 STRONG_DEV_CPV = ("7220", "7221", "7223", "7224", "7225", "7226", "72413")
 

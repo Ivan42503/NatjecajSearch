@@ -53,6 +53,11 @@ CASES = [
     ("Izrada mobilne aplikacije za skeniranje računa", "72262000", True, []),
     ("Izrada aplikacije za praćenje revizijskih nalaza", "72212000", True, []),
     ("Usluge revizije informacijskog sustava", "72000000", False, []),
+    # Full dry run 2026-10-30: hardware hidden under CPV 48.
+    ("Mali mrežni poslužitelji", "48822000", False, []),
+    ("Serveri i serverska oprema", "48820000", False, []),
+    ("Glavni razglasni sustav (FOH), subwooferi i pripadajući sustavi", "48952000", False, []),
+    ("Nabava dodatnih sustava za kibernetičku sigurnost sukladno NIS2 prilagodbi", "48730000", False, []),
 ]
 
 

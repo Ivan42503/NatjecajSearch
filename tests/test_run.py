@@ -13,8 +13,8 @@ NOTICE_HTML = (Path(__file__).parent / "fixtures" / "notice_it_f02.html").read_t
 
 
 def row(id=1, name="Razvoj i nadogradnja aplikativnih rješenja registarskih sustava", cpv="72212000",
-        deadline="2026-11-23T10:00:00", procedure="Otvoreni postupak", plan_item_id=None, **kw):
-    return {"Id": id, "Name": name, "ContractingBody": "FINA", "EstimatedValue": 135000.0,
+        deadline="2026-11-23T10:00:00", procedure="Otvoreni postupak", plan_item_id=None, status="Objavljen", **kw):
+    return {"Id": id, "TenderStatus": status, "Name": name, "ContractingBody": "FINA", "EstimatedValue": 135000.0,
             "CPVExtended": f"{cpv} - x", "SubmissionDeadline": deadline, "ProcedureType": procedure,
             "NoticePublishDate": "2026-10-29T10:00:00", "PlanItemId": plan_item_id,
             "PriorConsultClosingDate": kw.get("closing")}
@@ -162,3 +162,9 @@ def test_first_run_notices_look_back_only_30_days():
     since = dict(client.since)
     assert since["TendersAll"] == NOW - timedelta(days=120)
     assert since["TenderNotices"] == NOW - timedelta(days=30)
+
+
+def test_skips_finished_or_cancelled_procedures():
+    client = FakeClient({"TendersAll": [row(id=1, deadline=None, status="Završen postupak"),
+                                        row(id=2, deadline=None, status="Poništen")]})
+    assert go(client)[0] == []
