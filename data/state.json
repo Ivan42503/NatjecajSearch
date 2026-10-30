@@ -3,17 +3,125 @@
  "initialized": false,
  "last_run": null,
  "sent": {
+  "tender:100584": {
+   "name": "Održavanje i dogradnja informacijskog sustava održavanja opreme prijenosne mreže",
+   "plan_item_id": 546307,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/100584"
+  },
+  "tender:102474": {
+   "name": "Cjelovito multimedijsko rješenje",
+   "plan_item_id": 550934,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/102474"
+  },
+  "tender:103290": {
+   "name": "Održavanje sustava za upravljanje dokumentima - aplikacije",
+   "plan_item_id": 370871,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/103290"
+  },
+  "tender:103441": {
+   "name": "Usluga održavanja i nadogradnje aplikacijskih komponenti integriranog prometno informacijskog sustava - Grupa 1, 2, 3, 4, 5",
+   "plan_item_id": 420460,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/103441"
+  },
   "tender:104184": {
    "name": "Nabava softverskih produkata za osobna računala - razvojni alati i korisnički softver",
    "plan_item_id": 437609,
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/104184"
   },
+  "tender:104451": {
+   "name": "RAZVOJ I ODRŽAVANJE INFORMACIJSKOG SUSTAVA ZA IZVJEŠTAVANJE O TRŽIŠTU NEKRETNINA",
+   "plan_item_id": null,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/104451"
+  },
+  "tender:104722": {
+   "name": "Proširena (adaptivna) podrška SAP",
+   "plan_item_id": 552750,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/104722"
+  },
+  "tender:104753": {
+   "name": "Usluga održavanja i nadogradnje BI sustava",
+   "plan_item_id": 435214,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/104753"
+  },
+  "tender:104830": {
+   "name": "Konsolidacija virtualne okoline",
+   "plan_item_id": 370657,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/104830"
+  },
+  "tender:104917": {
+   "name": "Nabava usluge održavanja BMC softvera za upravljanje paketnom obradom",
+   "plan_item_id": 460982,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/104917"
+  },
+  "tender:104969": {
+   "name": "Usluga SMS obavještavanja pacijenata",
+   "plan_item_id": 414517,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/104969"
+  },
+  "tender:105075": {
+   "name": "Razvoj aplikativnog sustava Registar stvarnih vlasnika opravdani interes",
+   "plan_item_id": 460679,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105075"
+  },
+  "tender:105155": {
+   "name": "Usluga elektronske prodaje i naplate parkirnih karata putem kanala prodaje",
+   "plan_item_id": 554793,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105155"
+  },
+  "tender:105407": {
+   "name": "Održavanje i nadogradnja sustava za upravljanje dokumentima",
+   "plan_item_id": 434928,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105407"
+  },
+  "tender:105450": {
+   "name": "Održavanje i nadogradnja licenci HR sustava",
+   "plan_item_id": 434909,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105450"
+  },
+  "tender:105493": {
+   "name": "Usluga podrške i održavanja Fire Eye sustava",
+   "plan_item_id": 403545,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105493"
+  },
+  "tender:105549": {
+   "name": "Unapređenje informacijski sustava HAPIH-a",
+   "plan_item_id": 392999,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105549"
+  },
   "tender:105689": {
    "name": "Usluga integracije i prilagodbe postojećih sustava DZIV-a za spajanje na Državnu sabirnicu (GSB)",
    "plan_item_id": 430937,
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/105689"
+  },
+  "tender:105737": {
+   "name": "Usluga održavanja nacionalnog arhivskog informacijskog sustava",
+   "plan_item_id": 551377,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/105737"
+  },
+  "tender:106103": {
+   "name": "Implementacije glasovnog AI asistenta",
+   "plan_item_id": 554012,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/106103"
   },
   "tender:106203": {
    "name": "Usluge održavanja sustava za nadzor komunikacijske opreme",
@@ -236,6 +344,30 @@
    "plan_item_id": 410609,
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/91604"
+  },
+  "tender:91748": {
+   "name": "CIV aplikativno rješenje",
+   "plan_item_id": 516153,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/91748"
+  },
+  "tender:94792": {
+   "name": "Nabava programskog rješenja e-Specijalizacije",
+   "plan_item_id": 449673,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/94792"
+  },
+  "tender:95324": {
+   "name": "E-ticketing faza 2; Grupa 1 - Unapređenje sigurnosti postojećeg sustava implementacijom video nadzora; Grupa 2 - Nadogradnja e-ticketing sustava",
+   "plan_item_id": 544627,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/95324"
+  },
+  "tender:99025": {
+   "name": "Modernizacija komunikacijskog sustava",
+   "plan_item_id": 546345,
+   "sent_at": "2026-10-30T20:36:03",
+   "url": "https://eojn.hr/tender-eo/99025"
   }
  }
 }
