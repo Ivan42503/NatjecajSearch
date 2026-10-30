@@ -1,8 +1,119 @@
 {
  "alert_sent": false,
- "initialized": false,
- "last_run": null,
+ "initialized": true,
+ "last_run": "2026-10-30T21:09:56",
  "sent": {
+  "change:224710": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:225092": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:226049": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:226856": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:227775": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:228185": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:229173": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:229193": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:229354": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:229707": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:230416": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:230509": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:230514": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:231534": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:231571": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:232525": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:232529": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:233548": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:233599": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:233867": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:234131": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:234186": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:234232": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:234385": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "change:234414": {
+   "sent_at": "2026-10-30T21:09:56"
+  },
+  "consultation:103593": {
+   "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
+   "plan_item_id": 555705,
+   "sent_at": "2026-10-30T21:09:56",
+   "url": "https://eojn.hr/prior-consultation-eo/103593"
+  },
+  "consultation:108219": {
+   "name": "Usluga razvoja i unapređenja sustava kvalitete plina",
+   "plan_item_id": 387031,
+   "sent_at": "2026-10-30T21:09:56",
+   "url": "https://eojn.hr/prior-consultation-eo/108219"
+  },
+  "consultation:108480": {
+   "name": "Redovno, adaptivno održavanje, nadogradnja licenci poslovno informacijskog sustava HsERP (Faza 1)",
+   "plan_item_id": 552819,
+   "sent_at": "2026-10-30T21:09:56",
+   "url": "https://eojn.hr/prior-consultation-eo/108480"
+  },
+  "consultation:109066": {
+   "name": "Nabava GIS aplikacije",
+   "plan_item_id": 442181,
+   "sent_at": "2026-10-30T21:09:56",
+   "url": "https://eojn.hr/prior-consultation-eo/109066"
+  },
+  "consultation:109512": {
+   "name": "Usluga uspostave informacijsko-edukacijske mrežne platforme o prilagodbi klimatskim promjenama",
+   "plan_item_id": 413145,
+   "sent_at": "2026-10-30T21:09:56",
+   "url": "https://eojn.hr/prior-consultation-eo/109512"
+  },
+  "consultation:109687": {
+   "name": "Modernizacija procesnog informacijskog sustava uz nadogradnju i povezivanje postojećih upravljačkih sustava",
+   "plan_item_id": 544304,
+   "sent_at": "2026-10-30T21:09:56",
+   "url": "https://eojn.hr/prior-consultation-eo/109687"
+  },
   "tender:100584": {
    "name": "Održavanje i dogradnja informacijskog sustava održavanja opreme prijenosne mreže",
    "plan_item_id": 546307,
