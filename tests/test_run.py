@@ -52,7 +52,7 @@ def test_sends_it_tender_once():
     out, state = go(client)
     out2, _ = go(client, state)
     assert len(out) == 1 and out2 == []
-    assert "Nabava razvoja i nadogradnje aplikativnih rješenja" in out[0]
+    assert "FINA" in out[0] and "https://eojn.hr/tender-eo/1" in out[0]
 
 
 def test_skips_non_it_expired_and_invite_only():
@@ -73,9 +73,9 @@ def test_first_run_looks_back_120_days_then_since_last_run():
     assert client.since[0][1] == NOW - timedelta(hours=6)
 
 
-def test_document_failure_still_sends():
+def test_does_not_download_notice_documents():
     out, _ = go(FakeClient({"TendersAll": [row()]}, document_error=True))
-    assert len(out) == 1 and "Što traže" not in out[0]
+    assert len(out) == 1
 
 
 def test_price_suggestion_used():
@@ -93,16 +93,16 @@ def test_change_notice_for_sent_tender():
     ]
     client = FakeClient({"TendersAll": [row()]}, notices=notices)
     out, state = go(client)
-    assert len(out) == 2 and "Produljenje roka" in out[1] and "Izmjena natječaja" in out[1]
+    assert len(out) == 2 and "Produljenje roka" in out[1] and "Izmjena" in out[1]
     assert go(client, state)[0] == []
 
 
 def test_links_consultation_to_tender():
     client = FakeClient({"PriorConsultationsAll": [row(id=7, plan_item_id=5, deadline=None, closing="2026-11-06T00:00:00")]})
     out, state = go(client)
-    assert "Rana najava" in out[0]
+    assert "najava" in out[0]
     out2, _ = go(FakeClient({"TendersAll": [row(id=8, plan_item_id=5)]}), state)
-    assert "Najavljeno ranije savjetovanjem: https://eojn.hr/prior-consultation-eo/7" in out2[0]
+    assert "ranije najavljeno" in out2[0]
 
 
 def test_prior_information_notice():
@@ -113,7 +113,7 @@ def test_prior_information_notice():
          "TenderName": "Nabava goriva", "PublishDate": "2026-10-29T10:00:00"},
     ]
     out, state = go(FakeClient(notices=notices))
-    assert len(out) == 1 and "Rana najava" in out[0] and "provjeri" in out[0]
+    assert len(out) == 1 and "najava" in out[0] and "provjeri" in out[0]
     assert go(FakeClient(notices=notices), state)[0] == []
 
 

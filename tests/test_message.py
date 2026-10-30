@@ -27,62 +27,58 @@ DETAILS = NoticeDetails(
 PRICE = PriceSuggestion(42000, 0.84, 0.71, 0.95, 40, "CPV 722…, 30–150 tis. €")
 
 
-def test_full_message_contains_key_lines():
+def test_message_is_short_summary():
     msg = format_tender(umag(), Verdict(True), DETAILS, PRICE, NOW)
-    for part in ["Novi IT natječaj", "GRAD UMAG", "50.000 €", "15.11.2026. 12:00", "još 16 dana",
-                 "kriterij: najniža cijena", "AI agent koji čita", "Jamstvo za ozbiljnost ponude",
-                 "reference (popis glavnih usluga)", "~42.000 €", "84 %", "71–95 %", "Ispod 71 %",
-                 "samo na tržištu", "https://eojn.hr/tender-eo/110200"]:
-        assert part in msg, part
+    assert msg == ("🔔 <b>Izrada AI agenta na mrežnim stranicama Grada Umaga</b>\n"
+                   "GRAD UMAG · 50.000 € · rok 15.11. (16 dana)\n"
+                   "💶 Ponuda: ~42.000 €\n"
+                   "🔗 https://eojn.hr/tender-eo/110200")
 
 
-def test_missing_value_and_deadline():
+def test_details_are_left_out():
+    msg = format_tender(umag(), Verdict(True), DETAILS, PRICE, NOW)
+    for part in ["AI agent koji čita", "Jamstvo", "najniža cijena", "Otvoreni postupak", "samo na tržištu"]:
+        assert part not in msg, part
+
+
+def test_missing_value_deadline_and_price():
     msg = format_tender(umag(estimated_value=None, deadline=None), Verdict(True), None, None, NOW)
-    assert "Procijenjena vrijednost: nije navedena" in msg
-    assert "Rok za ponude: nije naveden" in msg
-    assert "Prijedlog cijene: ~" not in msg and "premalo podataka" not in msg
+    assert "GRAD UMAG · rok nije naveden\n" in msg and "Ponuda" not in msg
 
 
-def test_no_price_data_says_so():
-    msg = format_tender(umag(), Verdict(True), None, None, NOW)
-    assert "Prijedlog cijene: premalo podataka o sličnim poslovima." in msg
-
-
-def test_labels_and_large_value():
+def test_labels_and_large_value_on_one_line():
     msg = format_tender(umag(estimated_value=500000.0), Verdict(True, [LABEL_CHECK]), None, None, NOW)
-    assert "⚠️ provjeri" in msg and "veliki projekt" in msg
+    assert "⚠️ provjeri · veliki projekt\n" in msg
 
 
 def test_escapes_html():
-    msg = format_tender(umag(name="A & B <test>"), Verdict(True), None, None, NOW)
-    assert "A &amp; B &lt;test&gt;" in msg
+    msg = format_tender(umag(name="A & B <test>", contracting_body="X & Y"), Verdict(True), None, None, NOW)
+    assert "A &amp; B &lt;test&gt;" in msg and "X &amp; Y" in msg
 
 
-def test_truncates_to_4096():
-    long = NoticeDetails("x " * 5000, None, None, None, ["y" * 3000, "z" * 3000])
-    assert len(format_tender(umag(), Verdict(True), long, PRICE, NOW)) <= 4096
-
-
-def test_consultation_header_and_comment_deadline():
+def test_consultation_is_marked_as_early():
     t = umag(kind="consultation", deadline=datetime(2026, 11, 6))
     msg = format_tender(t, Verdict(True), None, None, NOW)
-    assert "Rana najava — prethodno savjetovanje" in msg and "Rok za primjedbe: 06.11.2026." in msg
+    assert msg.startswith("📣 <b>") and "najava · primjedbe do 06.11." in msg
     assert "prior-consultation-eo" in msg
 
 
-def test_prior_information_notice_header():
+def test_prior_information_notice():
     t = umag(kind="pin", estimated_value=None, deadline=None)
-    msg = format_tender(t, Verdict(True, [LABEL_CHECK]), None, None, NOW)
-    assert "Rana najava — prethodna informacijska obavijest" in msg
-    assert "Rok za" not in msg and "https://eojn.hr/tender-eo/110200" in msg
+    msg = format_tender(t, Verdict(True), None, None, NOW)
+    assert msg.startswith("📣 <b>") and "GRAD UMAG · najava\n" in msg and "rok" not in msg
 
 
-def test_early_link():
+def test_early_link_is_one_short_line():
     msg = format_tender(umag(), Verdict(True), None, None, NOW, early_link_url="https://eojn.hr/prior-consultation-eo/5")
-    assert "Najavljeno ranije savjetovanjem: https://eojn.hr/prior-consultation-eo/5" in msg
+    assert "📣 ranije najavljeno" in msg and "prior-consultation-eo/5" not in msg
 
 
-def test_change_and_alert():
-    assert "Izmjena natječaja" in format_change("A & B", "https://eojn.hr/tender-eo/1", "Produljen rok.")
-    assert "A &amp; B" in format_change("A & B", "https://eojn.hr/tender-eo/1", "x")
+def test_change_is_short():
+    msg = format_change("A & B", "https://eojn.hr/tender-eo/1", "Produljen rok. " * 50)
+    assert msg.startswith("✏️ Izmjena: <b>A &amp; B</b>\n") and msg.endswith("🔗 https://eojn.hr/tender-eo/1")
+    assert len(msg) < 300
+
+
+def test_alert():
     assert "FinderNatječaj" in format_alert("HTTP 500 <x>") and "&lt;x&gt;" in format_alert("HTTP 500 <x>")

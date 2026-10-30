@@ -16,7 +16,6 @@ from finder.classify import classify
 from finder.eojn import EojnClient
 from finder.message import format_alert, format_change, format_tender
 from finder.models import Tender, parse_date
-from finder.notice import NoticeDetails, parse_notice_html
 from finder.pricing import suggest_price
 from finder.state import State
 from finder.telegram import send_message
@@ -28,14 +27,6 @@ OVERLAP = timedelta(hours=6)  # EOJN sometimes publishes with a delay
 INVITE_ONLY = "pozivom odabranim"  # closed simple procurement — not open to us
 CLOSED_STATUS = ("Završen", "Poništen", "Obustavljen")  # old procedures often have no deadline
 CHANGE_TEXT_MAX = 600
-
-
-def _details(client, t: Tender) -> NoticeDetails | None:
-    try:
-        dms_id = client.notice_dms_id(t.id)
-        return parse_notice_html(client.document_html(dms_id)) if dms_id else None
-    except Exception:
-        return None  # a message without details beats no message
 
 
 def _send_tenders(client, state: State, stats: dict, send, now: datetime, since: datetime, save) -> int:
@@ -54,10 +45,9 @@ def _send_tenders(client, state: State, stats: dict, send, now: datetime, since:
             verdict = classify(t.name, t.cpv)
             if not verdict.send:
                 continue
-            details = _details(client, t) if kind == "tender" else None
             early = state.find_by_plan_item(t.plan_item_id) if kind == "tender" else None
             price = suggest_price(stats, t.cpv, t.estimated_value)
-            send(format_tender(t, verdict, details, price, now, early["url"] if early else None))
+            send(format_tender(t, verdict, None, price, now, early["url"] if early else None))
             state.mark_sent(t, now)
             save()
             count += 1

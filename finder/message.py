@@ -1,4 +1,4 @@
-"""Croatian Telegram (HTML parse mode) messages."""
+"""Croatian Telegram (HTML parse mode) messages — short enough to read in a few seconds."""
 
 from datetime import datetime
 from html import escape
@@ -10,94 +10,49 @@ from finder.pricing import PriceSuggestion
 
 TELEGRAM_LIMIT = 4096
 LARGE_VALUE = 300_000
-HEADERS = {
-    "tender": "🔔 <b>Novi IT natječaj</b>",
-    "consultation": "📣 <b>Rana najava — prethodno savjetovanje</b>",
-    "pin": "📣 <b>Rana najava — prethodna informacijska obavijest</b>",
-}
+CHANGE_TEXT_LIMIT = 150
 
 
 def euro(value: float) -> str:
     return f"{round(value):,}".replace(",", ".") + " €"
 
 
-def _deadline_line(t: Tender, now: datetime) -> str | None:
+def _when(t: Tender, now: datetime) -> str:
     if t.kind == "pin":
-        return None
-    label = "Rok za primjedbe" if t.kind == "consultation" else "Rok za ponude"
+        return "najava"
+    if t.kind == "consultation":
+        return f"najava · primjedbe do {t.deadline:%d.%m.}" if t.deadline else "najava"
     if t.deadline is None:
-        return f"{label}: nije naveden"
-    when = t.deadline.strftime("%d.%m.%Y.")
-    if t.deadline.hour or t.deadline.minute:
-        when += t.deadline.strftime(" %H:%M")
-    days = (t.deadline.date() - now.date()).days
-    return f"{label}: {when} (još {days} dana)"
-
-
-def _price_lines(t: Tender, p: PriceSuggestion | None) -> list[str]:
-    if t.estimated_value is None:
-        return []
-    if p is None:
-        return ["💶 Prijedlog cijene: premalo podataka o sličnim poslovima."]
-    pct = lambda x: round(x * 100)
-    return [
-        f"💶 <b>Prijedlog cijene: ~{euro(p.amount)}</b>",
-        f"Slični poslovi ({escape(p.group_desc)}, n={p.n}) dobiveni su za {pct(p.median)} % procjene "
-        f"(raspon {pct(p.p25)}–{pct(p.p75)} %).",
-        f"Ispod {pct(p.p25)} % raste rizik da naručitelj ponudu proglasi izuzetno niskom.",
-        "Cijena se temelji samo na tržištu — provjerite pokriva li vaš trošak.",
-    ]
-
-
-def _build(t: Tender, v: Verdict, d: NoticeDetails | None, p: PriceSuggestion | None, now: datetime,
-           early_link_url: str | None, description: str | None, conditions: list[str]) -> str:
-    lines = [HEADERS[t.kind], f"<b>{escape(t.name)}</b>"]
-    lines += [f"⚠️ {escape(label)}" for label in v.labels]
-    if t.estimated_value and t.estimated_value > LARGE_VALUE:
-        lines.append("⚠️ veliki projekt — provjeri promet i reference")
-    lines.append(f"Naručitelj: {escape(t.contracting_body)}")
-    value = f"{euro(t.estimated_value)} bez PDV-a" if t.estimated_value else "nije navedena"
-    lines.append(f"Procijenjena vrijednost: {value}")
-    deadline = _deadline_line(t, now)
-    if deadline:
-        lines.append(deadline)
-    procedure = escape(t.procedure)
-    if d and d.criterion:
-        procedure += f"; kriterij: {escape(d.criterion)}"
-    if procedure:
-        lines.append(f"Postupak: {procedure}")
-    if description:
-        lines.append(f"Što traže: {escape(description)}")
-    if conditions:
-        lines.append("Uvjeti: " + " ".join(f"• {escape(c)}" for c in conditions))
-    lines += _price_lines(t, p)
-    if early_link_url:
-        lines.append(f"Najavljeno ranije savjetovanjem: {escape(early_link_url)}")
-    lines.append(f"🔗 {t.url}")
-    return "\n".join(lines)
+        return "rok nije naveden"
+    return f"rok {t.deadline:%d.%m.} ({(t.deadline.date() - now.date()).days} dana)"
 
 
 def format_tender(t: Tender, v: Verdict, d: NoticeDetails | None, p: PriceSuggestion | None,
                   now: datetime, early_link_url: str | None = None) -> str:
-    description = d.description if d else None
-    conditions = [c for c in ([d.guarantee, d.duration] + d.requirements if d else []) if c]
-    msg = _build(t, v, d, p, now, early_link_url, description, conditions)
-    # Too long: shorten the free text first, then drop it, then drop conditions.
-    while len(msg) > TELEGRAM_LIMIT and description:
-        description = description[: len(description) // 2].rstrip() + "…" if len(description) > 50 else None
-        msg = _build(t, v, d, p, now, early_link_url, description, conditions)
-    if len(msg) > TELEGRAM_LIMIT:
-        msg = _build(t, v, d, p, now, early_link_url, None, [])
-    return msg[:TELEGRAM_LIMIT]
+    icon = "🔔" if t.kind == "tender" else "📣"
+    info = [escape(t.contracting_body)]
+    if t.estimated_value:
+        info.append(euro(t.estimated_value))
+    info.append(_when(t, now))
+    lines = [f"{icon} <b>{escape(t.name)}</b>", " · ".join(info)]
+    if p is not None and t.estimated_value:
+        lines.append(f"💶 Ponuda: ~{euro(p.amount)}")
+    warnings = [escape(label) for label in v.labels]
+    if t.estimated_value and t.estimated_value > LARGE_VALUE:
+        warnings.append("veliki projekt")
+    if warnings:
+        lines.append("⚠️ " + " · ".join(warnings))
+    if early_link_url:
+        lines.append("📣 ranije najavljeno")
+    lines.append(f"🔗 {t.url}")
+    return "\n".join(lines)[:TELEGRAM_LIMIT]
 
 
 def format_change(name: str, url: str, description: str) -> str:
-    return "\n".join([
-        "✏️ <b>Izmjena natječaja</b>",
-        f"<b>{escape(name)}</b>",
-        escape(description) if description else "Naručitelj je objavio izmjenu.",
-        f"🔗 {escape(url)}",
-    ])[:TELEGRAM_LIMIT]
+    text = description or "Naručitelj je objavio izmjenu."
+    if len(text) > CHANGE_TEXT_LIMIT:
+        text = text[:CHANGE_TEXT_LIMIT].rstrip() + "…"
+    return f"✏️ Izmjena: <b>{escape(name)}</b>\n{escape(text)}\n🔗 {escape(url)}"
 
 
 def format_alert(error: str) -> str:
