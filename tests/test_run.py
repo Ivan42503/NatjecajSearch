@@ -154,3 +154,11 @@ def test_state_saved_after_each_send():
     client = FakeClient({"TendersAll": [row(id=1), row(id=2)]})
     run_once(client, state, {}, [].append, NOW, save=lambda: saves.append(len(state.sent)))
     assert saves[:2] == [1, 2]
+
+
+def test_first_run_notices_look_back_only_30_days():
+    client = FakeClient()
+    go(client)
+    since = dict(client.since)
+    assert since["TendersAll"] == NOW - timedelta(days=120)
+    assert since["TenderNotices"] == NOW - timedelta(days=30)

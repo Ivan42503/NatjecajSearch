@@ -23,6 +23,7 @@ from finder.telegram import send_message
 
 GRIDS = [("TendersAll", "tender"), ("TendersSimple", "tender"), ("PriorConsultationsAll", "consultation")]
 FIRST_RUN_LOOKBACK = timedelta(days=120)  # open procedures can run long after publication
+NOTICES_MAX_LOOKBACK = timedelta(days=30)  # ~400 notices/day; changes only matter for tenders we sent
 OVERLAP = timedelta(hours=6)  # EOJN sometimes publishes with a delay
 INVITE_ONLY = "pozivom odabranim"  # closed simple procurement — not open to us
 CHANGE_TEXT_MAX = 600
@@ -96,7 +97,7 @@ def run_once(client, state: State, stats: dict, send, now: datetime, save=lambda
     else:
         since = state.last_run - OVERLAP
     count = _send_tenders(client, state, stats, send, now, since, save)
-    count += _send_notices(client, state, send, now, since, save)
+    count += _send_notices(client, state, send, now, max(since, now - NOTICES_MAX_LOOKBACK), save)
     state.initialized = True
     state.last_run = now
     state.prune(now)
