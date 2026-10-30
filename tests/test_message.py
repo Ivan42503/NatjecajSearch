@@ -31,10 +31,9 @@ LINK = '<a href="https://eojn.hr/tender-eo/110200">Otvori na EOJN →</a>'
 def test_tender_layout():
     msg = format_tender(umag(), Verdict(True), DETAILS, PRICE, NOW)
     assert msg == ("<b>Izrada AI agenta na mrežnim stranicama Grada Umaga</b>\n\n"
-                   "Naručitelj: GRAD UMAG\n"
-                   "Vrijednost: 50.000 €\n"
-                   "Rok: 15.11.2026. (još 16 dana)\n"
-                   "Ponuda: ~42.000 €\n\n"
+                   "🏛 GRAD UMAG\n"
+                   "💰 <b>50.000 €</b> · ponuda ~42.000 €\n"
+                   "⏰ Rok 15.11.2026. (još 16 dana)\n\n"
                    + LINK)
 
 
@@ -44,11 +43,12 @@ def test_favourite_header_and_summary():
     assert "\n\n<i>Traže &lt;AI&gt; agenta.</i>\n\n" + LINK in msg
 
 
-def test_no_other_emoji():
-    msg = format_tender(umag(estimated_value=500000.0), Verdict(True, [LABEL_CHECK]), None, PRICE, NOW,
-                        early_link_url="https://eojn.hr/prior-consultation-eo/5", summary="x")
-    for e in ["🔔", "📣", "💶", "🔗", "📝", "⚠️", "🤖"]:
-        assert e not in msg, e
+def test_star_only_for_favourites():
+    assert "⭐" not in format_tender(umag(), Verdict(True), None, PRICE, NOW)
+
+
+def test_value_without_price():
+    assert "💰 <b>50.000 €</b>\n" in format_tender(umag(), Verdict(True), None, None, NOW)
 
 
 def test_details_are_left_out():
@@ -59,7 +59,7 @@ def test_details_are_left_out():
 
 def test_missing_value_deadline_and_price():
     msg = format_tender(umag(estimated_value=None, deadline=None), Verdict(True), None, None, NOW)
-    assert "Rok: nije naveden\n" in msg and "Vrijednost" not in msg and "Ponuda" not in msg
+    assert "⏰ Rok nije naveden" in msg and "💰" not in msg and "ponuda" not in msg
 
 
 def test_day_grammar():
@@ -71,7 +71,7 @@ def test_day_grammar():
 
 def test_notes_on_one_line():
     msg = format_tender(umag(estimated_value=500000.0), Verdict(True, [LABEL_CHECK]), None, None, NOW)
-    assert "Napomena: provjeri · veliki projekt\n" in msg
+    assert "⚠️ provjeri · veliki projekt\n" in msg
 
 
 def test_escapes_html():
@@ -83,7 +83,7 @@ def test_consultation():
     t = umag(kind="consultation", deadline=datetime(2026, 11, 6))
     msg = format_tender(t, Verdict(True), None, None, NOW)
     assert msg.startswith("RANA NAJAVA · prethodno savjetovanje\n<b>")
-    assert "Primjedbe do: 06.11.2026.\n" in msg and "prior-consultation-eo" in msg
+    assert "⏰ Primjedbe do 06.11.2026.\n" in msg and "prior-consultation-eo" in msg
 
 
 def test_favourite_consultation():
@@ -94,7 +94,7 @@ def test_favourite_consultation():
 def test_prior_information_notice():
     t = umag(kind="pin", estimated_value=None, deadline=None)
     msg = format_tender(t, Verdict(True), None, None, NOW)
-    assert msg.startswith("RANA NAJAVA\n<b>") and "Rok" not in msg
+    assert msg.startswith("RANA NAJAVA\n<b>") and "⏰" not in msg
 
 
 def test_early_link():

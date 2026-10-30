@@ -42,16 +42,17 @@ def _header(t: Tender, v: Verdict) -> str | None:
 
 
 def _facts(t: Tender, p: PriceSuggestion | None, now: datetime) -> list[str]:
-    facts = [f"Naručitelj: {escape(t.contracting_body)}"]
+    facts = [f"🏛 {escape(t.contracting_body)}"]
     if t.estimated_value:
-        facts.append(f"Vrijednost: {euro(t.estimated_value)}")
+        value = f"💰 <b>{euro(t.estimated_value)}</b>"
+        if p is not None:
+            value += f" · ponuda ~{euro(p.amount)}"
+        facts.append(value)
     if t.kind == "tender":
         when = f"{t.deadline:%d.%m.%Y.} ({_days_left(t.deadline, now)})" if t.deadline else "nije naveden"
-        facts.append(f"Rok: {when}")
+        facts.append(f"⏰ Rok {when}")
     elif t.kind == "consultation" and t.deadline:
-        facts.append(f"Primjedbe do: {t.deadline:%d.%m.%Y.}")
-    if p is not None and t.estimated_value:
-        facts.append(f"Ponuda: ~{euro(p.amount)}")
+        facts.append(f"⏰ Primjedbe do {t.deadline:%d.%m.%Y.}")
     return facts
 
 
@@ -65,7 +66,7 @@ def format_tender(t: Tender, v: Verdict, d: NoticeDetails | None, p: PriceSugges
     if t.estimated_value and t.estimated_value > LARGE_VALUE:
         notes.append("veliki projekt")
     if notes:
-        lines.append("Napomena: " + " · ".join(notes))
+        lines.append("⚠️ " + " · ".join(notes))
     if early_link_url:
         lines.append("Ranije najavljeno savjetovanjem.")
     if summary:
