@@ -31,6 +31,8 @@ NON_IT_SOFTWARE_STEMS = [
     "aplikacij", "portal", ("mrežn", "stranic"), " web ", "softver", ("programsk", "sustav"),
     ("programsk", "rješenj"), ("informacijsk", "sustav"),
 ] + AI_STEMS
+# Projects the team likes most — starred in the message, never used for filtering.
+FAVOURITE_STEMS = AI_STEMS + ["asistent", "agent", "chatbot", "llm", ("jezičn", "model"), ("strojn", "učenj")]
 NON_IT_EXCLUDE_STEMS = ["oprem", "paket"]
 MAINTENANCE_STEMS = ["održavanj", "podršk"]
 LICENCE_STEMS = ["licenc", "pretplat", "produljenj", "najam", "najm"]
@@ -46,6 +48,7 @@ EXCLUDE_UNLESS_ACTION = ["sigurnosn", "unos podataka", "skenir", ("digitalizacij
 class Verdict:
     send: bool
     labels: list[str] = field(default_factory=list)
+    favourite: bool = False
 
 
 def _has(text: str, stems) -> bool:
@@ -85,4 +88,5 @@ def classify(name: str, cpv: str) -> Verdict:
 
     if maintenance and not dev:
         verdict.labels.append(LABEL_INCUMBENT)
+    verdict.favourite = _has(text, FAVOURITE_STEMS)
     return verdict

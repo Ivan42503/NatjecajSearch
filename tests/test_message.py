@@ -82,3 +82,13 @@ def test_change_is_short():
 
 def test_alert():
     assert "FinderNatječaj" in format_alert("HTTP 500 <x>") and "&lt;x&gt;" in format_alert("HTTP 500 <x>")
+
+
+def test_favourite_is_starred():
+    msg = format_tender(umag(), Verdict(True, favourite=True), None, PRICE, NOW)
+    assert msg.startswith("⭐🤖 <b>AI · Izrada AI agenta")
+
+
+def test_favourite_early_notice_is_starred():
+    msg = format_tender(umag(kind="consultation"), Verdict(True, favourite=True), None, None, NOW)
+    assert msg.startswith("⭐📣 <b>AI · ")

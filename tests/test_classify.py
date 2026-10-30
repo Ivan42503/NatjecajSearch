@@ -80,3 +80,20 @@ def test_unknown_cpv_without_dev_words_not_sent():
 def test_non_it_cpv_needs_software_word_not_generic_izrada():
     assert classify("Izrada projektne dokumentacije za rekonstrukciju ceste", "71320000").send is False
     assert classify("Razvoj turističke ponude", "79400000").send is False
+
+
+@pytest.mark.parametrize("name", [
+    "Izrada AI asistenta za Grad Split",
+    "Izrada AI agenta na mrežnim stranicama Grada Umaga",
+    "Uspostava virtualnog asistenta za građane",
+    "Razvoj chatbota za turističku zajednicu",
+    "Sustav temeljen na umjetnoj inteligenciji za obradu predmeta",
+    "Implementacija LLM rješenja za pretraživanje dokumentacije",
+])
+def test_ai_projects_are_favourites(name):
+    v = classify(name, "72262000")
+    assert v.send and v.favourite
+
+
+def test_ordinary_dev_is_not_favourite():
+    assert classify("Izrada mrežne stranice Grada", "72262000").favourite is False
