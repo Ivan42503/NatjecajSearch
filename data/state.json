@@ -1,0 +1,241 @@
+{
+ "alert_sent": false,
+ "initialized": false,
+ "last_run": null,
+ "sent": {
+  "tender:104184": {
+   "name": "Nabava softverskih produkata za osobna računala - razvojni alati i korisnički softver",
+   "plan_item_id": 437609,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/104184"
+  },
+  "tender:105689": {
+   "name": "Usluga integracije i prilagodbe postojećih sustava DZIV-a za spajanje na Državnu sabirnicu (GSB)",
+   "plan_item_id": 430937,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/105689"
+  },
+  "tender:106203": {
+   "name": "Usluge održavanja sustava za nadzor komunikacijske opreme",
+   "plan_item_id": 460998,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106203"
+  },
+  "tender:106437": {
+   "name": "Usluga održavanja i nadogradnje ESB (BizTalk) sustava",
+   "plan_item_id": 435196,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106437"
+  },
+  "tender:106541": {
+   "name": "Usluge održavanja aplikativnog sustava eUred",
+   "plan_item_id": 461070,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106541"
+  },
+  "tender:106768": {
+   "name": "Digitalna platforma za pripremu i mjerenje ishoda državne mature",
+   "plan_item_id": 550526,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106768"
+  },
+  "tender:106788": {
+   "name": "Nadogradnja i proširenje centralnog nadzorno-upravljačkog sustava (CNUS)",
+   "plan_item_id": 556857,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106788"
+  },
+  "tender:106868": {
+   "name": "Sustav za upravljanje privilegiranim pristupom, s održavanjem",
+   "plan_item_id": 372417,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106868"
+  },
+  "tender:106929": {
+   "name": "Reimplementacija Bolničkog informacijskog sustava - Faza 3",
+   "plan_item_id": 414528,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106929"
+  },
+  "tender:106940": {
+   "name": "Nabava programskog paketa za petrofizikalne analize",
+   "plan_item_id": 366549,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/106940"
+  },
+  "tender:107036": {
+   "name": "Nadogradnja računalnih programa sukladno Zakonu o vodi za ljudsku potrošnju-WaterQ aplikacija",
+   "plan_item_id": 388229,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/107036"
+  },
+  "tender:107679": {
+   "name": "Nadogradnja programskog sustava za trajni nadzor kvalitete električne energije",
+   "plan_item_id": 556408,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/107679"
+  },
+  "tender:107805": {
+   "name": "Održavanje i nadogradnja IT aplikacije e Transplant",
+   "plan_item_id": 449646,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/107805"
+  },
+  "tender:107973": {
+   "name": "Nabava usluge elektronske prodaje i naplate parkirnih karata putem kanala prodaje",
+   "plan_item_id": 408270,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/107973"
+  },
+  "tender:108164": {
+   "name": "ODRŽAVANJE ORACLE INFRASTRUKTURE",
+   "plan_item_id": null,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108164"
+  },
+  "tender:108306": {
+   "name": "Modernizacija mrežnog nadzornog centra i inženjerske podrške za otklanjanje kvarova s radnim vremenom (aktivnost 5)  okviru Nacionalnog plana oporavka i otpornosti 2021. -2026 kroz investiciju \"Ulaganje u mreže državne informacijske infrastrukture\"",
+   "plan_item_id": 403380,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108306"
+  },
+  "tender:108334": {
+   "name": "Razvoj sustava za digitalno izdavanje dozvola za ulaz u lučka operativna područja",
+   "plan_item_id": 365102,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108334"
+  },
+  "tender:108413": {
+   "name": "Modernizacija SAP sustava HEP-a",
+   "plan_item_id": 549460,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108413"
+  },
+  "tender:108554": {
+   "name": "Usluge održavanja, podrška i nadogradnja go!Jframeworka",
+   "plan_item_id": 460992,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108554"
+  },
+  "tender:108752": {
+   "name": "Održavanje sustava HRNet",
+   "plan_item_id": 556972,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108752"
+  },
+  "tender:108823": {
+   "name": "Usluga održavanja internetske stranice HNB-a",
+   "plan_item_id": 370846,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108823"
+  },
+  "tender:108906": {
+   "name": "Usluge održavanja sustava ePošta i mPošta",
+   "plan_item_id": 549079,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108906"
+  },
+  "tender:108911": {
+   "name": "Nabava ticketing sustava",
+   "plan_item_id": 558548,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/108911"
+  },
+  "tender:109150": {
+   "name": "Usluga održavanja aplikativnog sustava \"Virtualni registracijski obrasci i virtualni registracijski servis (VRO/VRS)\"",
+   "plan_item_id": 461053,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109150"
+  },
+  "tender:109169": {
+   "name": "Unapređenje informacijskih sustava HAPIH-a - unapređenje  CROOH informacijskog sustava",
+   "plan_item_id": 392999,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109169"
+  },
+  "tender:109270": {
+   "name": "Usluga održavanja videokonferencijskih sustava",
+   "plan_item_id": 403547,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109270"
+  },
+  "tender:109297": {
+   "name": "Održavanje slobodne programske podrške na primjeni otvorenih standarda iz područja IKT IS MF",
+   "plan_item_id": 457722,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109297"
+  },
+  "tender:109466": {
+   "name": "Unapređenje informacijski sustava HAPIH-a  - unapređenje informacijskog sustava  MOBIDI",
+   "plan_item_id": 392999,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109466"
+  },
+  "tender:109548": {
+   "name": "Unapređenje informacijskih sustava HAPIH-a -  unapređenje informacijskog  sustava AGRIS IT (aplikacija Narudžbenice, Ugovori i Portal)",
+   "plan_item_id": 392999,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109548"
+  },
+  "tender:109630": {
+   "name": "Tehnička podrška korisničkog iskustva za korisničke aplikacije",
+   "plan_item_id": 558284,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109630"
+  },
+  "tender:109667": {
+   "name": "Razvoj i nadogradnja aplikativnih rješenja registarskih sustava",
+   "plan_item_id": 460656,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109667"
+  },
+  "tender:109729": {
+   "name": "Usluge održavanja kripto shopa",
+   "plan_item_id": 549110,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109729"
+  },
+  "tender:109771": {
+   "name": "Razvoj integriranog sustava za upis studenata",
+   "plan_item_id": 559665,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109771"
+  },
+  "tender:109902": {
+   "name": "Unapređenje informacijskih sustava HAPIH-a - Unapređenje Informacijskog sustava HAGRIS IT (CS)",
+   "plan_item_id": 392999,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109902"
+  },
+  "tender:109922": {
+   "name": "Nadogradnja centralnog poslovno informacijskog sustava",
+   "plan_item_id": 509871,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109922"
+  },
+  "tender:109987": {
+   "name": "Usluga održavanja i nadogradnje informacijskog sustava za podršku rada Registara",
+   "plan_item_id": 403569,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/109987"
+  },
+  "tender:110009": {
+   "name": "Unapređenje informacijskih sustava HAPIH-a  - Unapređenje Informacijskog sustava AGRIS IT eOprema",
+   "plan_item_id": 392999,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/110009"
+  },
+  "tender:110057": {
+   "name": "Nabava usluge održavanje, upravljanje i objava sadržaja na mrežnim stranicama te društvenim mrežama APN-a",
+   "plan_item_id": 381708,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/110057"
+  },
+  "tender:91604": {
+   "name": "Razvoj mrežnih usluga za distribuciju podataka",
+   "plan_item_id": 410609,
+   "sent_at": "2026-10-30T20:29:09",
+   "url": "https://eojn.hr/tender-eo/91604"
+  }
+ }
+}
