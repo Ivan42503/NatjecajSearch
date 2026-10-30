@@ -1,0 +1,148 @@
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+import finder.run as run
+from finder.eojn import EojnError
+from finder.run import run_once
+from finder.state import State
+
+NOW = datetime(2026, 10, 30, 16, 0)
+NOTICE_HTML = (Path(__file__).parent / "fixtures" / "notice_it_f02.html").read_text(encoding="utf-8")
+
+
+def row(id=1, name="Razvoj i nadogradnja aplikativnih rješenja registarskih sustava", cpv="72212000",
+        deadline="2026-11-23T10:00:00", procedure="Otvoreni postupak", plan_item_id=None, **kw):
+    return {"Id": id, "Name": name, "ContractingBody": "FINA", "EstimatedValue": 135000.0,
+            "CPVExtended": f"{cpv} - x", "SubmissionDeadline": deadline, "ProcedureType": procedure,
+            "NoticePublishDate": "2026-10-29T10:00:00", "PlanItemId": plan_item_id,
+            "PriorConsultClosingDate": kw.get("closing")}
+
+
+class FakeClient:
+    def __init__(self, grids=None, notices=(), document_error=False):
+        self.grids = grids or {}
+        self.notices = list(notices)
+        self.document_error = document_error
+        self.since = []
+
+    def iter_recent(self, name, date_field, since, filter=None):
+        self.since.append((name, since))
+        return iter(self.notices if name == "TenderNotices" else self.grids.get(name, []))
+
+    def notice_dms_id(self, tender_id):
+        return "dms"
+
+    def document_html(self, dms_id):
+        if self.document_error:
+            raise EojnError("dokument nedostupan")
+        return NOTICE_HTML
+
+
+def go(client, state=None, stats=None):
+    state = state or State()
+    out = []
+    run_once(client, state, stats or {}, out.append, NOW)
+    return out, state
+
+
+def test_sends_it_tender_once():
+    client = FakeClient({"TendersAll": [row()], "TendersSimple": [row()]})
+    out, state = go(client)
+    out2, _ = go(client, state)
+    assert len(out) == 1 and out2 == []
+    assert "Nabava razvoja i nadogradnje aplikativnih rješenja" in out[0]
+
+
+def test_skips_non_it_expired_and_invite_only():
+    client = FakeClient({"TendersAll": [
+        row(id=1, name="Poljoprivredni traktor", cpv="16700000"),
+        row(id=2, deadline="2026-10-01T10:00:00"),
+        row(id=3, procedure="Jednostavna nabava - e-Dostava s pozivom odabranim GS"),
+    ]})
+    assert go(client)[0] == []
+
+
+def test_first_run_looks_back_30_days_then_since_last_run():
+    client = FakeClient()
+    _, state = go(client)
+    assert client.since[0][1] == NOW - timedelta(days=30)
+    client.since.clear()
+    run_once(client, state, {}, [].append, NOW + timedelta(hours=1))
+    assert client.since[0][1] == NOW - timedelta(hours=6)
+
+
+def test_document_failure_still_sends():
+    out, _ = go(FakeClient({"TendersAll": [row()]}, document_error=True))
+    assert len(out) == 1 and "Što traže" not in out[0]
+
+
+def test_price_suggestion_used():
+    stats = {"IT|all": {"n": 100, "median": 0.8, "p25": 0.7, "p75": 0.9}}
+    out, _ = go(FakeClient({"TendersAll": [row()]}), stats=stats)
+    assert "~108.000 €" in out[0]
+
+
+def test_change_notice_for_sent_tender():
+    notices = [
+        {"Id": 50, "TenderId": 1, "DocumentTypeShortName": "F14       ", "TenderName": "x",
+         "ModificationDescription": "Produljenje roka za dostavu ponuda."},
+        {"Id": 51, "TenderId": 999, "DocumentTypeShortName": "F14       ", "TenderName": "y",
+         "ModificationDescription": "Nepoznati natječaj."},
+    ]
+    client = FakeClient({"TendersAll": [row()]}, notices=notices)
+    out, state = go(client)
+    assert len(out) == 2 and "Produljenje roka" in out[1] and "Izmjena natječaja" in out[1]
+    assert go(client, state)[0] == []
+
+
+def test_links_consultation_to_tender():
+    client = FakeClient({"PriorConsultationsAll": [row(id=7, plan_item_id=5, deadline=None, closing="2026-11-06T00:00:00")]})
+    out, state = go(client)
+    assert "Rana najava" in out[0]
+    out2, _ = go(FakeClient({"TendersAll": [row(id=8, plan_item_id=5)]}), state)
+    assert "Najavljeno ranije savjetovanjem: https://eojn.hr/prior-consultation-eo/7" in out2[0]
+
+
+def test_prior_information_notice():
+    notices = [
+        {"Id": 60, "TenderId": 70, "DocumentTypeShortName": "F01       ", "ContractingBody": "Grad",
+         "TenderName": "Izrada informacijskog sustava za upravljanje imovinom", "PublishDate": "2026-10-29T10:00:00"},
+        {"Id": 61, "TenderId": 71, "DocumentTypeShortName": "F01       ", "ContractingBody": "Grad",
+         "TenderName": "Nabava goriva", "PublishDate": "2026-10-29T10:00:00"},
+    ]
+    out, state = go(FakeClient(notices=notices))
+    assert len(out) == 1 and "Rana najava" in out[0] and "provjeri" in out[0]
+    assert go(FakeClient(notices=notices), state)[0] == []
+
+
+class BrokenClient:
+    def __init__(self, *a, **kw):
+        pass
+
+    def iter_recent(self, *a, **kw):
+        raise EojnError("HTTP 500")
+
+
+def test_main_alerts_once_on_failure(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setattr(run, "EojnClient", BrokenClient)
+    monkeypatch.setattr(run, "send_message", lambda token, chat, html: sent.append(html))
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "c")
+    argv = ["--state", str(tmp_path / "state.json"), "--prices", str(tmp_path / "none.json")]
+    assert run.main(argv) == 1
+    assert run.main(argv) == 1
+    assert len(sent) == 1 and "ne radi" in sent[0]
+
+
+def test_main_requires_telegram_env(tmp_path, monkeypatch):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    assert run.main(["--state", str(tmp_path / "s.json")]) == 2
+
+
+def test_croatian_now_is_naive_local_time():
+    now = run.croatian_now()
+    assert now.tzinfo is None and abs((now - datetime.now()).total_seconds()) < 3 * 3600
