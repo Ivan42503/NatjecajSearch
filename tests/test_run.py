@@ -105,16 +105,16 @@ def test_change_notice_for_sent_tender():
     ]
     client = FakeClient({"TendersAll": [row()]}, notices=notices)
     out, state = go(client)
-    assert len(out) == 2 and "Produljenje roka" in out[1] and "Izmjena" in out[1]
+    assert len(out) == 2 and "Produljenje roka" in out[1] and "IZMJENA" in out[1]
     assert go(client, state)[0] == []
 
 
 def test_links_consultation_to_tender():
     client = FakeClient({"PriorConsultationsAll": [row(id=7, plan_item_id=5, deadline=None, closing="2026-11-06T00:00:00")]})
     out, state = go(client)
-    assert "najava" in out[0]
+    assert "NAJAVA" in out[0]
     out2, _ = go(FakeClient({"TendersAll": [row(id=8, plan_item_id=5)]}), state)
-    assert "ranije najavljeno" in out2[0]
+    assert "Ranije najavljeno" in out2[0]
 
 
 def test_prior_information_notice():
@@ -125,7 +125,7 @@ def test_prior_information_notice():
          "TenderName": "Nabava goriva", "PublishDate": "2026-10-29T10:00:00"},
     ]
     out, state = go(FakeClient(notices=notices))
-    assert len(out) == 1 and "najava" in out[0] and "provjeri" in out[0]
+    assert len(out) == 1 and "NAJAVA" in out[0] and "provjeri" in out[0]
     assert go(FakeClient(notices=notices), state)[0] == []
 
 
@@ -192,14 +192,14 @@ def test_only_favourites_ring():
 def test_summary_from_notice_document():
     seen = []
     out, _ = go(FakeClient({"TendersAll": [row()]}), summarize=lambda html: seen.append(html) or "Traže registre.")
-    assert seen == [NOTICE_HTML] and "📝 Traže registre." in out[0]
+    assert seen == [NOTICE_HTML] and "<i>Traže registre.</i>" in out[0]
 
 
 def test_summary_failure_still_sends():
     def boom(html):
         raise RuntimeError("API ne radi")
     out, _ = go(FakeClient({"TendersAll": [row()]}), summarize=boom)
-    assert len(out) == 1 and "📝" not in out[0]
+    assert len(out) == 1 and "<i>" not in out[0]
 
 
 def test_no_summary_for_consultations():

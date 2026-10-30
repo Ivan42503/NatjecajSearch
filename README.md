@@ -35,12 +35,12 @@ Zvoni samo za ⭐ AI projekte (asistenti, agenti, chatbotovi, umjetna inteligenc
 
 ### 3. AI sažetak (neobavezno, plaća se)
 
-Uz ključ bot pročita obavijest o nadmetanju i u poruku doda redak 📝 s dvije rečenice o tome što naručitelj traži.
+Uz ključ bot pročita obavijest o nadmetanju i u poruku doda dvije rečenice (u kurzivu) o tome što naručitelj traži.
 
 1. Na https://platform.claude.com napravi račun, uplati kredit (npr. 5 $) i u **API Keys** napravi ključ.
 2. Na GitHubu dodaj tajnu `ANTHROPIC_API_KEY` (isto mjesto kao Telegram tajne).
 
-Bez ključa sve radi kao i prije, samo bez retka 📝. Trošak je oko 3–4 centa po natječaju (model `claude-opus-5-5`, u `finder/summary.py`).
+Bez ključa sve radi kao i prije, samo bez sažetka. Trošak je oko 3–4 centa po natječaju (model `claude-opus-5-5`, u `finder/summary.py`).
 
 ## Lokalno
 
