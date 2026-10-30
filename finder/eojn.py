@@ -12,6 +12,7 @@ from finder.models import BASE_URL, parse_date
 
 TOKEN_RE = re.compile(r'id="uiUserToken" value="([^"]+)"')
 CONTRACT_NOTICE_TYPES = ("F02", "F05", "JavPoz")
+RATE_LIMIT_WAITS = (60, 120, 240)  # seconds to back off when EOJN answers 429
 
 
 class EojnError(Exception):
@@ -19,7 +20,7 @@ class EojnError(Exception):
 
 
 class EojnClient:
-    def __init__(self, session=None, delay: float = 1.0):
+    def __init__(self, session=None, delay: float = 2.0):
         self.session = session or requests.Session()
         self.session.headers["User-Agent"] = "Mozilla/5.0"
         self.delay = delay
@@ -29,9 +30,19 @@ class EojnClient:
         if self.delay:
             time.sleep(self.delay)
 
+    def _get(self, url: str, params: dict | None = None, headers: dict | None = None):
+        """GET with the polite delay; backs off and retries when EOJN rate-limits (429)."""
+        for wait in RATE_LIMIT_WAITS + (None,):
+            self._wait()
+            resp = self.session.get(url, params=params, headers=headers, timeout=60)
+            if resp.status_code != 429:
+                return resp
+            if wait is None:
+                raise EojnError(f"EOJN: HTTP 429 (previše zahtjeva) za {url}")
+            time.sleep(wait)
+
     def _init_session(self) -> None:
-        self._wait()
-        resp = self.session.get(f"{BASE_URL}/notices-all", timeout=60)
+        resp = self._get(f"{BASE_URL}/notices-all")
         match = TOKEN_RE.search(resp.text or "")
         if not match:
             raise EojnError("EOJN: nije pronađen uiUserToken na stranici notices-all")
@@ -41,8 +52,7 @@ class EojnClient:
         if self.token is None:
             self._init_session()
         for attempt in range(2):
-            self._wait()
-            resp = self.session.get(url, params=params, headers={"UserToken": self.token}, timeout=60)
+            resp = self._get(url, params=params, headers={"UserToken": self.token})
             if resp.status_code == 401 and attempt == 0:
                 self._init_session()
                 continue
@@ -64,11 +74,12 @@ class EojnClient:
         data = self._get_api(f"{BASE_URL}/api/searchgrid/{name}/get", params)
         return data.get("data") or []
 
-    def iter_recent(self, name: str, date_field: str, since: datetime) -> Iterator[dict]:
+    def iter_recent(self, name: str, date_field: str, since: datetime,
+                    filter: list | None = None) -> Iterator[dict]:
         """Yield rows newest-first until one is older than `since`."""
         skip, take = 0, 100
         while True:
-            rows = self.grid(name, sort_desc=date_field, skip=skip, take=take)
+            rows = self.grid(name, filter=filter, sort_desc=date_field, skip=skip, take=take)
             for row in rows:
                 published = parse_date(row.get(date_field))
                 if published is not None and published < since:
@@ -87,9 +98,7 @@ class EojnClient:
     def document_html(self, dms_id: str) -> str:
         if self.token is None:
             self._init_session()
-        self._wait()
-        resp = self.session.get(f"{BASE_URL}/GetDocument.ashx",
-                                params={"id": dms_id, "userToken": self.token}, timeout=60)
+        resp = self._get(f"{BASE_URL}/GetDocument.ashx", params={"id": dms_id, "userToken": self.token})
         if resp.status_code != 200:
             raise EojnError(f"EOJN: HTTP {resp.status_code} za dokument {dms_id}")
         return resp.text

@@ -107,3 +107,42 @@ def test_notice_dms_id_picks_contract_notice():
     s = FakeSession(page=FIX_HTML, api=[(200, {"data": rows})])
     assert EojnClient(session=s, delay=0).notice_dms_id(42) == "abc"
     assert json.loads(s.api_calls[0].params["filter"]) == ["TenderId", "=", 42]
+
+
+def test_iter_recent_passes_filter():
+    s = FakeSession(page=FIX_HTML, api=[(200, {"data": []})])
+    list(EojnClient(session=s, delay=0).iter_recent("VContractRegisterPublic", "ContractDate",
+                                                    datetime(2026, 1, 1), filter=["Cpv", "startswith", "72"]))
+    assert json.loads(s.api_calls[0].params["filter"]) == ["Cpv", "startswith", "72"]
+
+
+def test_429_waits_and_retries(monkeypatch):
+    import finder.eojn as eojn
+    sleeps = []
+    monkeypatch.setattr(eojn.time, "sleep", sleeps.append)
+    s = FakeSession(page=FIX_HTML, api=[(429, None), (429, None), (200, {"data": [{"Id": 1}]})])
+    assert EojnClient(session=s, delay=0).grid("TendersAll") == [{"Id": 1}]
+    assert sleeps == [60, 120]
+
+
+def test_429_gives_up_after_retries(monkeypatch):
+    import finder.eojn as eojn
+    monkeypatch.setattr(eojn.time, "sleep", lambda s: None)
+    s = FakeSession(page=FIX_HTML, api=[(429, None)] * 10)
+    with pytest.raises(EojnError, match="429"):
+        EojnClient(session=s, delay=0).grid("TendersAll")
+
+
+def test_token_page_429_retried(monkeypatch):
+    import finder.eojn as eojn
+    monkeypatch.setattr(eojn.time, "sleep", lambda s: None)
+
+    class Flaky(FakeSession):
+        def get(self, url, params=None, headers=None, timeout=None):
+            if "/api/" not in url and self.page_loads == 0:
+                self.page_loads += 1
+                return FakeResponse(429, text="")
+            return super().get(url, params, headers, timeout)
+
+    s = Flaky(page=FIX_HTML, api=[(200, {"data": []})])
+    assert EojnClient(session=s, delay=0).grid("TendersAll") == []
