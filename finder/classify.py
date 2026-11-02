@@ -37,7 +37,9 @@ NON_IT_EXCLUDE_STEMS = ["oprem", "paket"]
 MAINTENANCE_STEMS = ["održavanj", "podršk"]
 LICENCE_STEMS = ["licenc", "pretplat", "produljenj", "najam", "najm"]
 EXCLUDE_STEMS = ["helpdesk", "penetracijsk", "vatrozid", " edr ", "phishing", "pishing",
-                 ("sigurnosn", "operativn")]
+                 ("sigurnosn", "operativn"),
+                 # Owner wants software only and no mega-systems.
+                 ("video", "nadzor"), "videonadzor", "hardver", " erp ", ("planiranj", "resurs")]
 EXCLUDE_UNLESS_DEV = ["hosting", "savjetovanj"]
 # Not development on their own, but "Izrada aplikacije za skeniranje računa" is.
 EXCLUDE_UNLESS_ACTION = ["sigurnosn", "unos podataka", "skenir", ("digitalizacij", "arhiv"),

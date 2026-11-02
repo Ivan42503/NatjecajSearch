@@ -97,3 +97,19 @@ def test_ai_projects_are_favourites(name):
 
 def test_ordinary_dev_is_not_favourite():
     assert classify("Izrada mrežne stranice Grada", "72262000").favourite is False
+
+
+@pytest.mark.parametrize("name", [
+    "E-ticketing faza 2; Grupa 1 - Unapređenje sigurnosti postojećeg sustava implementacijom video nadzora; Grupa 2 - Nadogradnja e-ticketing sustava",
+    "Nadogradnja sustava videonadzora",
+    "Nabava hardvera i razvoj aplikacije",
+    "Implementacija ERP sustava",
+    "Uspostava sustava za planiranje resursa poduzeća",
+])
+def test_new_exclusions(name):
+    assert not classify(name, "72212000").send
+
+
+def test_gis_and_apps_still_pass():
+    assert classify("Nabava usluge razvoja i implementacije geografskog informacijskog sustava (GIS platforme)", "72212000").send
+    assert classify("Izrada mobilne aplikacije za građane", "72212000").send
