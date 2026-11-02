@@ -54,3 +54,35 @@ def test_silent_disables_notification():
     s = FakeSession([Resp(200, {"ok": True})])
     send_message("TOK", "-100", "x", session=s, silent=True)
     assert s.posts[0][1]["disable_notification"] is True
+
+
+def test_send_returns_message_id_and_buttons():
+    s = FakeSession([Resp(200, {"ok": True, "result": {"message_id": 42}})])
+    buttons = [[{"text": "x", "url": "https://eojn.hr"}]]
+    assert send_message("TOK", "-100", "x", session=s, buttons=buttons) == 42
+    assert s.posts[0][1]["reply_markup"] == {"inline_keyboard": buttons}
+
+
+def test_get_updates_params():
+    s = FakeSession([Resp(200, {"ok": True, "result": [{"update_id": 5}]})])
+    assert telegram.get_updates("TOK", 5, session=s) == [{"update_id": 5}]
+    url, payload = s.posts[0]
+    assert url.endswith("/getUpdates")
+    assert payload == {"offset": 5, "timeout": 0, "allowed_updates": ["callback_query"]}
+
+
+def test_edit_buttons_ignores_not_modified():
+    s = FakeSession([Resp(400, {"ok": False, "description": "Bad Request: message is not modified"})])
+    telegram.edit_buttons("TOK", "-100", 42, [], session=s)
+    url, payload = s.posts[0]
+    assert url.endswith("/editMessageReplyMarkup")
+    assert payload == {"chat_id": "-100", "message_id": 42, "reply_markup": {"inline_keyboard": []}}
+    s = FakeSession([Resp(400, {"ok": False, "description": "Bad Request: chat not found"})])
+    with pytest.raises(RuntimeError):
+        telegram.edit_buttons("TOK", "-100", 42, [], session=s)
+
+
+def test_answer_callback_swallows_errors():
+    s = FakeSession([Resp(400, {"ok": False, "description": "query is too old"})])
+    telegram.answer_callback("TOK", "cb1", "Spremljeno", session=s)
+    assert s.posts[0][1] == {"callback_query_id": "cb1", "text": "Spremljeno"}
