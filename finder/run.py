@@ -156,12 +156,7 @@ def main(argv=None) -> int:
             print("Nedostaju TELEGRAM_BOT_TOKEN i/ili TELEGRAM_CHAT_ID.", file=sys.stderr)
             return 2
         send = lambda html, silent=False: send_message(token, chat_id, html, silent=silent)
-    summarize = None
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        import anthropic
-        from finder.summary import summarize as summarize_notice
-        ai = anthropic.Anthropic()
-        summarize = lambda notice_html: summarize_notice(notice_html, ai)
+    summarize = None  # replaced by the Claude assessment when the run is wired up
 
     if args.test:
         count = preview(EojnClient(), stats, send, croatian_now(), args.test, summarize)
