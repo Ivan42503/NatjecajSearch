@@ -72,7 +72,7 @@ def assess(notice_html: str, name: str, body: str, value: float | None, votes: l
     parts.append(f"<obavijest>\n{text}\n</obavijest>")
     response = client.messages.create(
         model=MODEL,
-        max_tokens=2000,
+        max_tokens=8000,  # Haiku thinks by default; thinking counts against this cap
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
         system=SYSTEM,
         messages=[{"role": "user", "content": "\n\n".join(parts)}],

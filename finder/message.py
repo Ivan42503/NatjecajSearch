@@ -10,6 +10,7 @@ from finder.pricing import PriceSuggestion
 
 CHANGE_TEXT_LIMIT = 150
 SUMMARY_LIMIT = 600
+TITLE_LIMIT = 120  # keeps the message well under Telegram's 4096-character limit
 HEADERS = {"tender": None, "consultation": "RANA NAJAVA · prethodno savjetovanje", "pin": "RANA NAJAVA"}
 FAVOURITE = "⭐ AI PROJEKT"
 URGENT = "⚡ HITNO"
@@ -71,7 +72,7 @@ def format_tender(t: Tender, v: Verdict, d: Decision | None, p: PriceSuggestion 
                   now: datetime, early_link_url: str | None = None) -> str:
     lines = _headers(t, v, d)
     if d and d.title:
-        lines += [f"<b>{escape(d.title)}</b>", f"<i>Službeni naziv: {escape(t.name)}</i>"]
+        lines += [f"<b>{escape(_shorten(d.title, TITLE_LIMIT))}</b>", f"<i>Službeni naziv: {escape(t.name)}</i>"]
     else:
         lines.append(f"<b>{escape(t.name)}</b>")
     lines.append("")

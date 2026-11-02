@@ -144,3 +144,9 @@ def test_change():
 def test_alert():
     msg = format_alert("HTTP 500 <x>")
     assert msg.startswith("<b>FinderNatječaj ne radi</b>") and "&lt;x&gt;" in msg
+
+
+def test_long_title_shortened():
+    msg = format_tender(umag(), Verdict(True), decision(title="AI " * 200), None, NOW)
+    title = msg.split("</b>")[0].removeprefix("<b>")
+    assert len(title) <= 121 and title.endswith("…")

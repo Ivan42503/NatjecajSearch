@@ -57,3 +57,9 @@ def test_long_notice_capped():
     client = FakeAnthropic()
     run(client, notice="<p>" + "riječ " * 50000 + "</p>")
     assert len(client.calls[0]["messages"][0]["content"]) < MAX_INPUT_CHARS + 3000
+
+
+def test_max_tokens_leaves_room_for_thinking():
+    client = FakeAnthropic()
+    run(client)
+    assert client.calls[0]["max_tokens"] >= 8000

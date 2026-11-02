@@ -120,3 +120,11 @@ def test_prune_keeps_votes():
     s.set_vote("tender:1", "+", NOW)
     s.prune(NOW)
     assert len(s.votes) == 1
+
+
+def test_follow_consultation_after_tender_sent():
+    s = State()
+    s.mark_sent(tender(kind="consultation", id=3, plan_item_id=77), NOW)
+    s.mark_sent(tender(kind="tender", id=4, plan_item_id=77), NOW)
+    s.set_vote("consultation:3", "+", NOW)
+    assert s.is_followed("tender:4")

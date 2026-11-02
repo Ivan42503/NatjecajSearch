@@ -76,6 +76,11 @@ class State:
         if entry is None:
             return None
         entry["followed"] = vote == "+"
+        if vote == "+" and key.startswith("consultation:") and entry.get("plan_item_id") is not None:
+            # 👍 on an early notice also follows its tender if that already arrived
+            for other_key, other in self.sent.items():
+                if other_key.startswith("tender:") and other.get("plan_item_id") == entry["plan_item_id"]:
+                    other["followed"] = True
         self.votes = [v for v in self.votes if v["key"] != key]
         if vote in ("+", "-"):
             self.votes.append({"key": key, "vote": vote, "name": entry.get("name"), "body": entry.get("body"),
