@@ -1,9 +1,9 @@
 from datetime import datetime
 
 from finder.classify import LABEL_CHECK, Verdict
+from finder.decide import Decision
 from finder.message import format_alert, format_change, format_tender
 from finder.models import Tender
-from finder.notice import NoticeDetails
 from finder.pricing import PriceSuggestion
 
 NOW = datetime(2026, 10, 30, 16, 0)
@@ -18,29 +18,26 @@ def umag(**kw) -> Tender:
     return Tender(**{**base, **kw})
 
 
-DETAILS = NoticeDetails(
-    description="AI agent koji čita dokumentaciju grada i odgovara građanima.",
-    criterion="najniža cijena", duration="Rok završetka izvršenja je 6 mjeseci.",
-    guarantee="Jamstvo za ozbiljnost ponude: 1.500,00 EUR",
-    requirements=["reference (popis glavnih usluga)"],
-)
+def decision(**kw) -> Decision:
+    base = dict(send=True, urgent=False, difficulty=None, fit=None, briefing=None, title=None, group=None,
+                value=50000.0)
+    return Decision(**{**base, **kw})
+
+
 PRICE = PriceSuggestion(42000, 0.84, 0.71, 0.95, 40, "CPV 722…, 30–150 tis. €")
-LINK = '<a href="https://eojn.hr/tender-eo/110200">Otvori na EOJN →</a>'
 
 
 def test_tender_layout():
-    msg = format_tender(umag(), Verdict(True), DETAILS, PRICE, NOW)
+    msg = format_tender(umag(), Verdict(True), None, PRICE, NOW)
     assert msg == ("<b>Izrada AI agenta na mrežnim stranicama Grada Umaga</b>\n\n"
                    "🏛 GRAD UMAG\n"
                    "💰 <b>50.000 €</b> · ponuda ~42.000 €\n"
-                   "⏰ Rok 15.11.2026. (još 16 dana)\n\n"
-                   + LINK)
+                   "⏰ Ponude do 15.11.2026. 12:00 (još 16 dana)")
 
 
-def test_favourite_header_and_summary():
-    msg = format_tender(umag(), Verdict(True, favourite=True), None, PRICE, NOW, summary="Traže <AI> agenta.")
+def test_favourite_header():
+    msg = format_tender(umag(), Verdict(True, favourite=True), None, PRICE, NOW)
     assert msg.startswith("⭐ AI PROJEKT\n<b>Izrada AI agenta")
-    assert "\n\n<i>Traže &lt;AI&gt; agenta.</i>\n\n" + LINK in msg
 
 
 def test_star_only_for_favourites():
@@ -49,12 +46,6 @@ def test_star_only_for_favourites():
 
 def test_value_without_price():
     assert "💰 <b>50.000 €</b>\n" in format_tender(umag(), Verdict(True), None, None, NOW)
-
-
-def test_details_are_left_out():
-    msg = format_tender(umag(), Verdict(True), DETAILS, PRICE, NOW)
-    for part in ["AI agent koji čita", "Jamstvo", "najniža cijena", "Otvoreni postupak", "samo na tržištu"]:
-        assert part not in msg, part
 
 
 def test_missing_value_deadline_and_price():
@@ -69,9 +60,16 @@ def test_day_grammar():
     assert "(još 1 dan)" in one and "(danas)" in today and "(još 11 dana)" in eleven
 
 
-def test_notes_on_one_line():
+def test_deadline_time_shown_only_when_set():
+    with_time = format_tender(umag(deadline=datetime(2026, 11, 20, 12, 0)), Verdict(True), None, None, NOW)
+    midnight = format_tender(umag(deadline=datetime(2026, 11, 20)), Verdict(True), None, None, NOW)
+    assert "⏰ Ponude do 20.11.2026. 12:00 (" in with_time
+    assert "⏰ Ponude do 20.11.2026. (" in midnight
+
+
+def test_labels_without_big_project_note():
     msg = format_tender(umag(estimated_value=500000.0), Verdict(True, [LABEL_CHECK]), None, None, NOW)
-    assert "⚠️ provjeri · veliki projekt\n" in msg
+    assert msg.endswith("⚠️ provjeri") and "veliki projekt" not in msg
 
 
 def test_escapes_html():
@@ -83,7 +81,7 @@ def test_consultation():
     t = umag(kind="consultation", deadline=datetime(2026, 11, 6))
     msg = format_tender(t, Verdict(True), None, None, NOW)
     assert msg.startswith("RANA NAJAVA · prethodno savjetovanje\n<b>")
-    assert "⏰ Primjedbe do 06.11.2026.\n" in msg and "prior-consultation-eo" in msg
+    assert "⏰ Primjedbe do 06.11.2026." in msg
 
 
 def test_favourite_consultation():
@@ -98,14 +96,49 @@ def test_prior_information_notice():
 
 
 def test_early_link():
-    msg = format_tender(umag(), Verdict(True), None, None, NOW, early_link_url="https://eojn.hr/prior-consultation-eo/5")
-    assert "Ranije najavljeno savjetovanjem.\n" in msg
+    msg = format_tender(umag(), Verdict(True), None, None, NOW,
+                        early_link_url="https://eojn.hr/prior-consultation-eo/5")
+    assert msg.endswith("Ranije najavljeno savjetovanjem.")
+
+
+def test_no_text_link():
+    assert "Otvori na EOJN" not in format_tender(umag(), Verdict(True), decision(), PRICE, NOW)
+
+
+def test_urgent_header_first():
+    msg = format_tender(umag(), Verdict(True, favourite=True), decision(urgent=True), None, NOW)
+    assert msg.startswith("⚡ HITNO\n⭐ AI PROJEKT\n<b>")
+
+
+def test_title_and_official_name():
+    msg = format_tender(umag(), Verdict(True), decision(title="AI asistent za građane"), None, NOW)
+    assert msg.startswith("<b>AI asistent za građane</b>\n"
+                          "<i>Službeni naziv: Izrada AI agenta na mrežnim stranicama Grada Umaga</i>\n\n")
+
+
+def test_difficulty_and_fit_line():
+    both = format_tender(umag(), Verdict(True), decision(difficulty="Srednje", fit=8), None, NOW)
+    assert both.endswith("🧩 Težina: Srednje · 🎯 8/10")
+    only = format_tender(umag(), Verdict(True), decision(difficulty="Lako"), None, NOW)
+    assert only.endswith("🧩 Težina: Lako")
+    assert "🧩" not in format_tender(umag(), Verdict(True), decision(), None, NOW)
+
+
+def test_group_after_value():
+    msg = format_tender(umag(estimated_value=400000.0), Verdict(True), decision(value=60000.0, group="Grupa 2"),
+                        PRICE, NOW)
+    assert "💰 <b>60.000 €</b> · ponuda ~42.000 € · Grupa 2\n" in msg
+
+
+def test_briefing_in_expandable_quote():
+    msg = format_tender(umag(), Verdict(True), decision(briefing="Traže <AI> agenta. " + "x" * 700), None, NOW)
+    assert "\n\n<blockquote expandable>Traže &lt;AI&gt; agenta. " in msg and msg.endswith("…</blockquote>")
 
 
 def test_change():
-    msg = format_change("A & B", "https://eojn.hr/tender-eo/1", "Produljen rok. " * 50)
-    assert msg.startswith("IZMJENA NATJEČAJA\n<b>A &amp; B</b>\n\n")
-    assert msg.endswith('\n\n<a href="https://eojn.hr/tender-eo/1">Otvori na EOJN →</a>') and len(msg) < 350
+    msg = format_change("A & B", "Produljen rok. " * 50)
+    assert msg.startswith("IZMJENA NATJEČAJA\n<b>A &amp; B</b>\n\n") and len(msg) < 250
+    assert "Otvori na EOJN" not in msg
 
 
 def test_alert():

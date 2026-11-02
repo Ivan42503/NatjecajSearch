@@ -4,15 +4,15 @@ from datetime import datetime
 from html import escape
 
 from finder.classify import Verdict
+from finder.decide import Decision
 from finder.models import Tender
-from finder.notice import NoticeDetails
 from finder.pricing import PriceSuggestion
 
-LARGE_VALUE = 300_000
 CHANGE_TEXT_LIMIT = 150
 SUMMARY_LIMIT = 600
 HEADERS = {"tender": None, "consultation": "RANA NAJAVA · prethodno savjetovanje", "pin": "RANA NAJAVA"}
 FAVOURITE = "⭐ AI PROJEKT"
+URGENT = "⚡ HITNO"
 
 
 def euro(value: float) -> str:
@@ -23,10 +23,6 @@ def _shorten(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
 
-def _link(url: str) -> str:
-    return f'<a href="{escape(url)}">Otvori na EOJN →</a>'
-
-
 def _days_left(deadline: datetime, now: datetime) -> str:
     days = (deadline.date() - now.date()).days
     if days == 0:
@@ -35,49 +31,63 @@ def _days_left(deadline: datetime, now: datetime) -> str:
     return f"još {days} {word}"
 
 
-def _header(t: Tender, v: Verdict) -> str | None:
-    if not v.favourite:
-        return HEADERS[t.kind]
-    return FAVOURITE if t.kind == "tender" else f"{FAVOURITE} · RANA NAJAVA"
+def _when(deadline: datetime) -> str:
+    return f"{deadline:%d.%m.%Y.}" + (f" {deadline:%H:%M}" if (deadline.hour, deadline.minute) != (0, 0) else "")
 
 
-def _facts(t: Tender, p: PriceSuggestion | None, now: datetime) -> list[str]:
+def _headers(t: Tender, v: Verdict, d: Decision | None) -> list[str]:
+    lines = [URGENT] if d and d.urgent else []
+    if v.favourite:
+        lines.append(FAVOURITE if t.kind == "tender" else f"{FAVOURITE} · RANA NAJAVA")
+    elif HEADERS[t.kind]:
+        lines.append(HEADERS[t.kind])
+    return lines
+
+
+def _facts(t: Tender, d: Decision | None, p: PriceSuggestion | None, now: datetime) -> list[str]:
     facts = [f"🏛 {escape(t.contracting_body)}"]
-    if t.estimated_value:
-        value = f"💰 <b>{euro(t.estimated_value)}</b>"
+    value = d.value if d else t.estimated_value
+    if value:
+        line = f"💰 <b>{euro(value)}</b>"
         if p is not None:
-            value += f" · ponuda ~{euro(p.amount)}"
-        facts.append(value)
+            line += f" · ponuda ~{euro(p.amount)}"
+        if d and d.group:
+            line += f" · {escape(d.group)}"
+        facts.append(line)
     if t.kind == "tender":
-        when = f"{t.deadline:%d.%m.%Y.} ({_days_left(t.deadline, now)})" if t.deadline else "nije naveden"
-        facts.append(f"⏰ Rok {when}")
+        when = f"{_when(t.deadline)} ({_days_left(t.deadline, now)})" if t.deadline else None
+        facts.append(f"⏰ Ponude do {when}" if when else "⏰ Rok nije naveden")
     elif t.kind == "consultation" and t.deadline:
         facts.append(f"⏰ Primjedbe do {t.deadline:%d.%m.%Y.}")
+    if d and (d.difficulty or d.fit is not None):
+        parts = [f"🧩 Težina: {d.difficulty}"] if d.difficulty else []
+        if d.fit is not None:
+            parts.append(f"🎯 {d.fit}/10")
+        facts.append(" · ".join(parts))
     return facts
 
 
-def format_tender(t: Tender, v: Verdict, d: NoticeDetails | None, p: PriceSuggestion | None,
-                  now: datetime, early_link_url: str | None = None, summary: str | None = None) -> str:
-    header = _header(t, v)
-    title = f"<b>{escape(t.name)}</b>"
-    lines = [f"{header}\n{title}" if header else title, ""]
-    lines += _facts(t, p, now)
-    notes = [escape(label) for label in v.labels]
-    if t.estimated_value and t.estimated_value > LARGE_VALUE:
-        notes.append("veliki projekt")
-    if notes:
-        lines.append("⚠️ " + " · ".join(notes))
+def format_tender(t: Tender, v: Verdict, d: Decision | None, p: PriceSuggestion | None,
+                  now: datetime, early_link_url: str | None = None) -> str:
+    lines = _headers(t, v, d)
+    if d and d.title:
+        lines += [f"<b>{escape(d.title)}</b>", f"<i>Službeni naziv: {escape(t.name)}</i>"]
+    else:
+        lines.append(f"<b>{escape(t.name)}</b>")
+    lines.append("")
+    lines += _facts(t, d, p, now)
+    if v.labels:
+        lines.append("⚠️ " + " · ".join(escape(label) for label in v.labels))
     if early_link_url:
         lines.append("Ranije najavljeno savjetovanjem.")
-    if summary:
-        lines += ["", f"<i>{escape(_shorten(summary, SUMMARY_LIMIT))}</i>"]
-    lines += ["", _link(t.url)]
+    if d and d.briefing:
+        lines += ["", f"<blockquote expandable>{escape(_shorten(d.briefing, SUMMARY_LIMIT))}</blockquote>"]
     return "\n".join(lines)
 
 
-def format_change(name: str, url: str, description: str) -> str:
+def format_change(name: str, description: str) -> str:
     text = _shorten(description or "Naručitelj je objavio izmjenu.", CHANGE_TEXT_LIMIT)
-    return f"IZMJENA NATJEČAJA\n<b>{escape(name)}</b>\n\n{escape(text)}\n\n{_link(url)}"
+    return f"IZMJENA NATJEČAJA\n<b>{escape(name)}</b>\n\n{escape(text)}"
 
 
 def format_alert(error: str) -> str:
