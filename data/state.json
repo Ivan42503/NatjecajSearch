@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-02T03:29:11",
+ "last_run": "2026-11-02T11:59:08",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -288,6 +288,12 @@
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/106940"
   },
+  "tender:106996": {
+   "name": "ODRŽAVANJE SUSTAVA ZA MASOVNI ISPIS I KUVERTIRANJE ZA GRADSKU PLINARU ZAGREB - OPSKRBA d.o.o.",
+   "plan_item_id": null,
+   "sent_at": "2026-11-02T11:59:08",
+   "url": "https://eojn.hr/tender-eo/106996"
+  },
   "tender:107036": {
    "name": "Nadogradnja računalnih programa sukladno Zakonu o vodi za ljudsku potrošnju-WaterQ aplikacija",
    "plan_item_id": 388229,
@@ -318,6 +324,12 @@
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/108164"
   },
+  "tender:108276": {
+   "name": "Usluga održavanja sustava za informatičku potporu procesima nabave",
+   "plan_item_id": 413050,
+   "sent_at": "2026-11-02T11:59:08",
+   "url": "https://eojn.hr/tender-eo/108276"
+  },
   "tender:108306": {
    "name": "Modernizacija mrežnog nadzornog centra i inženjerske podrške za otklanjanje kvarova s radnim vremenom (aktivnost 5)  okviru Nacionalnog plana oporavka i otpornosti 2021. -2026 kroz investiciju \"Ulaganje u mreže državne informacijske infrastrukture\"",
    "plan_item_id": 403380,
@@ -335,6 +347,12 @@
    "plan_item_id": 549460,
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/108413"
+  },
+  "tender:108471": {
+   "name": "USLUGA RAZVOJA DIGITALNE PLATFORME ZA UPRAVLJANJE OPREMOM",
+   "plan_item_id": 520472,
+   "sent_at": "2026-11-02T11:59:08",
+   "url": "https://eojn.hr/tender-eo/108471"
   },
   "tender:108554": {
    "name": "Usluge održavanja, podrška i nadogradnja go!Jframeworka",
@@ -456,11 +474,23 @@
    "sent_at": "2026-10-30T20:29:09",
    "url": "https://eojn.hr/tender-eo/110057"
   },
+  "tender:110154": {
+   "name": "Usluga Microsoft Premier podrške",
+   "plan_item_id": 435202,
+   "sent_at": "2026-11-02T11:59:08",
+   "url": "https://eojn.hr/tender-eo/110154"
+  },
   "tender:110221": {
    "name": "Nabava usluge razvoja i implementacije geografskog informacijskog sustava (GIS platforme)",
    "plan_item_id": 389990,
    "sent_at": "2026-11-02T03:29:11",
    "url": "https://eojn.hr/tender-eo/110221"
+  },
+  "tender:111563": {
+   "name": "Usluge podrške i održavanja sustava nadzora DAM",
+   "plan_item_id": 460995,
+   "sent_at": "2026-11-02T11:59:08",
+   "url": "https://eojn.hr/tender-eo/111563"
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
