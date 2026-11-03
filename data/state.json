@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-03T07:43:18",
+ "last_run": "2026-11-03T16:04:40",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -122,6 +122,9 @@
    "plan_item_id": 544304,
    "sent_at": "2026-10-30T21:09:56",
    "url": "https://eojn.hr/prior-consultation-eo/109687"
+  },
+  "rejected:tender:109294": {
+   "sent_at": "2026-11-03T16:04:40"
   },
   "rejected:tender:111708": {
    "sent_at": "2026-11-03T00:29:00"
