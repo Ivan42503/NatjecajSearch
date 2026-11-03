@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-03T16:04:40",
+ "last_run": "2026-11-03T21:57:47",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
