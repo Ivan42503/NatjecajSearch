@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-04T10:06:26",
+ "last_run": "2026-11-04T18:12:19",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -87,6 +87,12 @@
   "change:237107": {
    "sent_at": "2026-11-03T07:43:18"
   },
+  "change:238462": {
+   "sent_at": "2026-11-04T18:12:19"
+  },
+  "change:238471": {
+   "sent_at": "2026-11-04T18:12:19"
+  },
   "consultation:103593": {
    "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
    "plan_item_id": 555705,
@@ -131,6 +137,9 @@
   },
   "rejected:tender:111891": {
    "sent_at": "2026-11-04T10:06:26"
+  },
+  "rejected:tender:112342": {
+   "sent_at": "2026-11-04T18:12:19"
   },
   "tender:100584": {
    "name": "Održavanje i dogradnja informacijskog sustava održavanja opreme prijenosne mreže",
@@ -513,6 +522,26 @@
    "sent_at": "2026-11-03T00:29:00",
    "url": "https://eojn.hr/tender-eo/111678",
    "value": 3500.0
+  },
+  "tender:112298": {
+   "body": "Hrvatski zavod za javno zdravstvo, Grad Zagreb",
+   "followed": false,
+   "message_id": 110,
+   "name": "Usluga izrade i implementacije web aplikacije za vođenje Registra profesionalnih bolesti",
+   "plan_item_id": 558731,
+   "sent_at": "2026-11-04T18:12:19",
+   "url": "https://eojn.hr/tender-eo/112298",
+   "value": 40000.0
+  },
+  "tender:112447": {
+   "body": "Razvojna agencija PANORA, Požega",
+   "followed": false,
+   "message_id": 109,
+   "name": "Ulaganja u računalne programe za potrebe projekta AI-CARE",
+   "plan_item_id": 439517,
+   "sent_at": "2026-11-04T18:12:19",
+   "url": "https://eojn.hr/tender-eo/112447",
+   "value": 80000.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
