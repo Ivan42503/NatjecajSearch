@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-05T04:28:10",
+ "last_run": "2026-11-05T13:16:20",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -87,6 +87,12 @@
   "change:237107": {
    "sent_at": "2026-11-03T07:43:18"
   },
+  "change:238121": {
+   "sent_at": "2026-11-05T13:16:20"
+  },
+  "change:238389": {
+   "sent_at": "2026-11-05T13:16:20"
+  },
   "change:238462": {
    "sent_at": "2026-11-04T18:12:19"
   },
@@ -129,14 +135,26 @@
    "sent_at": "2026-10-30T21:09:56",
    "url": "https://eojn.hr/prior-consultation-eo/109687"
   },
+  "rejected:consultation:108203": {
+   "sent_at": "2026-11-05T13:16:20"
+  },
   "rejected:tender:109294": {
    "sent_at": "2026-11-03T16:04:40"
+  },
+  "rejected:tender:111594": {
+   "sent_at": "2026-11-05T13:16:20"
   },
   "rejected:tender:111708": {
    "sent_at": "2026-11-03T00:29:00"
   },
   "rejected:tender:111891": {
    "sent_at": "2026-11-04T10:06:26"
+  },
+  "rejected:tender:111958": {
+   "sent_at": "2026-11-05T13:16:20"
+  },
+  "rejected:tender:112227": {
+   "sent_at": "2026-11-05T13:16:20"
   },
   "rejected:tender:112342": {
    "sent_at": "2026-11-04T18:12:19"
