@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-09T03:38:49",
+ "last_run": "2026-11-09T12:39:48",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -197,6 +197,12 @@
   },
   "rejected:tender:113366": {
    "sent_at": "2026-11-09T03:38:49"
+  },
+  "rejected:tender:113466": {
+   "sent_at": "2026-11-09T12:39:48"
+  },
+  "rejected:tender:113530": {
+   "sent_at": "2026-11-09T12:39:48"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
