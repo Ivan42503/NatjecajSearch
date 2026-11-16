@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-16T12:20:49",
+ "last_run": "2026-11-16T21:59:37",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -192,6 +192,9 @@
   "rejected:consultation:115264": {
    "sent_at": "2026-11-13T18:43:01"
   },
+  "rejected:consultation:115667": {
+   "sent_at": "2026-11-16T21:59:37"
+  },
   "rejected:tender:107757": {
    "sent_at": "2026-11-09T23:17:31"
   },
@@ -320,6 +323,9 @@
   },
   "rejected:tender:115310": {
    "sent_at": "2026-11-13T18:43:01"
+  },
+  "rejected:tender:115619": {
+   "sent_at": "2026-11-16T21:59:37"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
