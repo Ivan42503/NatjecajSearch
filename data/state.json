@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-17T14:18:06",
+ "last_run": "2026-11-17T23:17:12",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -347,6 +347,9 @@
   },
   "rejected:tender:116112": {
    "sent_at": "2026-11-17T14:18:06"
+  },
+  "rejected:tender:116135": {
+   "sent_at": "2026-11-17T23:17:12"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -752,6 +755,16 @@
    "sent_at": "2026-11-04T18:12:19",
    "url": "https://eojn.hr/tender-eo/112298",
    "value": 40000.0
+  },
+  "tender:112409": {
+   "body": "Hrvatska Lutrija d.o.o., Grad Zagreb",
+   "followed": false,
+   "message_id": 116,
+   "name": "Usluga prikaza i usporedbe koeficijenata klađenja uživo",
+   "plan_item_id": 437657,
+   "sent_at": "2026-11-17T23:17:12",
+   "url": "https://eojn.hr/tender-eo/112409",
+   "value": 25000.0
   },
   "tender:112447": {
    "body": "Razvojna agencija PANORA, Požega",
