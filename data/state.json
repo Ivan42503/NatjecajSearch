@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-19T04:21:34",
+ "last_run": "2026-11-19T13:58:10",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -122,6 +122,12 @@
   },
   "change:242150": {
    "sent_at": "2026-11-17T04:48:17"
+  },
+  "change:243243": {
+   "sent_at": "2026-11-19T13:58:10"
+  },
+  "change:243450": {
+   "sent_at": "2026-11-19T13:58:10"
   },
   "consultation:103593": {
    "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
@@ -342,6 +348,9 @@
   "rejected:tender:115619": {
    "sent_at": "2026-11-16T21:59:37"
   },
+  "rejected:tender:115682": {
+   "sent_at": "2026-11-19T13:58:10"
+  },
   "rejected:tender:116057": {
    "sent_at": "2026-11-18T13:59:43"
   },
@@ -353,6 +362,9 @@
   },
   "rejected:tender:116135": {
    "sent_at": "2026-11-17T23:17:12"
+  },
+  "rejected:tender:116319": {
+   "sent_at": "2026-11-19T13:58:10"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -808,6 +820,16 @@
    "sent_at": "2026-11-17T14:18:06",
    "url": "https://eojn.hr/tender-eo/115993",
    "value": 40000.0
+  },
+  "tender:116022": {
+   "body": "MUZEJ ZA UMJETNOST I OBRT, Zagreb",
+   "followed": false,
+   "message_id": 117,
+   "name": "Usluga oblikovanja www portala -kompletan dizajn i izvedba web stranice",
+   "plan_item_id": 550421,
+   "sent_at": "2026-11-19T13:58:10",
+   "url": "https://eojn.hr/tender-eo/116022",
+   "value": 20800.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
