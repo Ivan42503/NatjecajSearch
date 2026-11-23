@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-11-22T19:30:46",
+ "last_run": "2026-11-23T01:17:03",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -131,6 +131,9 @@
   },
   "change:243806": {
    "sent_at": "2026-11-22T00:10:38"
+  },
+  "change:244290": {
+   "sent_at": "2026-11-23T01:17:03"
   },
   "consultation:103593": {
    "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
@@ -384,6 +387,12 @@
   },
   "rejected:tender:116621": {
    "sent_at": "2026-11-20T12:29:09"
+  },
+  "rejected:tender:116637": {
+   "sent_at": "2026-11-23T01:17:03"
+  },
+  "rejected:tender:116795": {
+   "sent_at": "2026-11-23T01:17:03"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
