@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-04T15:44:33",
+ "last_run": "2026-12-04T23:28:49",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -1126,6 +1126,16 @@
    "plan_item_id": null,
    "sent_at": "2026-12-04T15:44:33",
    "url": "https://eojn.hr/tender-eo/121932",
+   "value": 45000.0
+  },
+  "tender:121977": {
+   "body": "Središnja agencija za financiranje i ugovaranje programa i projekata Europske unije, Grad Zagreb",
+   "followed": false,
+   "message_id": 133,
+   "name": "Nabava sustava za uredsko poslovanje",
+   "plan_item_id": 421027,
+   "sent_at": "2026-12-04T23:28:49",
+   "url": "https://eojn.hr/tender-eo/121977",
    "value": 45000.0
   },
   "tender:91604": {
