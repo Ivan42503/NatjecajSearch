@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-04T06:54:27",
+ "last_run": "2026-12-04T15:44:33",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -144,6 +144,9 @@
   "change:246214": {
    "sent_at": "2026-11-27T05:59:55"
   },
+  "change:250171": {
+   "sent_at": "2026-12-04T15:44:33"
+  },
   "consultation:103593": {
    "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
    "plan_item_id": 555705,
@@ -252,6 +255,9 @@
   },
   "rejected:consultation:121405": {
    "sent_at": "2026-12-04T06:54:27"
+  },
+  "rejected:consultation:121648": {
+   "sent_at": "2026-12-04T15:44:33"
   },
   "rejected:tender:100216": {
    "sent_at": "2026-12-04T06:54:27"
@@ -1062,6 +1068,16 @@
    "url": "https://eojn.hr/tender-eo/120786",
    "value": 15000.0
   },
+  "tender:120878": {
+   "body": "MINISTARSTVO POLJOPRIVREDE, ŠUMARSTVA I RIBARSTVA, Grad Zagreb",
+   "followed": false,
+   "message_id": 131,
+   "name": "Uspostava portala za prijavu na natječaje",
+   "plan_item_id": 553116,
+   "sent_at": "2026-12-04T15:44:33",
+   "url": "https://eojn.hr/tender-eo/120878",
+   "value": 49000.0
+  },
   "tender:120985": {
    "body": "HRVATSKI ZAVOD ZA MIROVINSKO OSIGURANJE, Zagreb",
    "followed": false,
@@ -1081,6 +1097,36 @@
    "sent_at": "2026-12-04T06:54:27",
    "url": "https://eojn.hr/tender-eo/121585",
    "value": 8000.0
+  },
+  "tender:121700": {
+   "body": "GRAD RIJEKA, Rijeka",
+   "followed": false,
+   "message_id": 132,
+   "name": "Održavanje i nadogradnja Geomedia licenci za 2027.",
+   "plan_item_id": 561391,
+   "sent_at": "2026-12-04T15:44:33",
+   "url": "https://eojn.hr/tender-eo/121700",
+   "value": 32800.0
+  },
+  "tender:121865": {
+   "body": "Lučka uprava Rijeka, Rijeka",
+   "followed": false,
+   "message_id": 130,
+   "name": "Adaptacijsko održavanje M-Files",
+   "plan_item_id": 365176,
+   "sent_at": "2026-12-04T15:44:33",
+   "url": "https://eojn.hr/tender-eo/121865",
+   "value": 26400.0
+  },
+  "tender:121932": {
+   "body": "MEĐIMURJE-PLIN d.o.o., Čakovec",
+   "followed": false,
+   "message_id": 129,
+   "name": "programska podrška i unapređenje zbog zakonskih promjena",
+   "plan_item_id": null,
+   "sent_at": "2026-12-04T15:44:33",
+   "url": "https://eojn.hr/tender-eo/121932",
+   "value": 45000.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
