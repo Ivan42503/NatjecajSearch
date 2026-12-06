@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-05T22:55:30",
+ "last_run": "2026-12-06T04:13:22",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -1097,6 +1097,16 @@
    "sent_at": "2026-12-04T06:54:27",
    "url": "https://eojn.hr/tender-eo/121585",
    "value": 8000.0
+  },
+  "tender:121600": {
+   "body": "HRVATSKI ZAVOD ZA ZAPOŠLJAVANJE, Grad Zagreb",
+   "followed": false,
+   "message_id": 134,
+   "name": "Nabava usluga informatičkog rješenja izrade digitalne mape poslovnih procesa",
+   "plan_item_id": 517485,
+   "sent_at": "2026-12-06T04:13:22",
+   "url": "https://eojn.hr/tender-eo/121600",
+   "value": 80000.0
   },
   "tender:121700": {
    "body": "GRAD RIJEKA, Rijeka",
