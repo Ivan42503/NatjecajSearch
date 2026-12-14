@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-14T01:50:24",
+ "last_run": "2026-12-14T16:36:17",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -298,6 +298,9 @@
   "rejected:consultation:123358": {
    "sent_at": "2026-12-11T11:12:12"
   },
+  "rejected:consultation:125610": {
+   "sent_at": "2026-12-14T16:36:17"
+  },
   "rejected:tender:100216": {
    "sent_at": "2026-12-04T06:54:27"
   },
@@ -591,6 +594,9 @@
   },
   "rejected:tender:125096": {
    "sent_at": "2026-12-14T01:50:24"
+  },
+  "rejected:tender:125108": {
+   "sent_at": "2026-12-14T16:36:17"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -1386,6 +1392,26 @@
    "sent_at": "2026-12-11T11:12:12",
    "url": "https://eojn.hr/tender-eo/124918",
    "value": 49000.0
+  },
+  "tender:125336": {
+   "body": "FINA, Grad Zagreb",
+   "followed": false,
+   "message_id": 156,
+   "name": "Usluge održavanja Sustava za videoidentifikaciju",
+   "plan_item_id": 461054,
+   "sent_at": "2026-12-14T16:36:17",
+   "url": "https://eojn.hr/tender-eo/125336",
+   "value": 34066.0
+  },
+  "tender:125612": {
+   "body": "LUČKA UPRAVA PLOČE, Ploče",
+   "followed": false,
+   "message_id": 155,
+   "name": "Nadogradnja sustava PCS s ciljem automatizacije procesa I ulazno/izlaznih procesa - Integracija sustava s sustavom TOS terminala za tekuće terete",
+   "plan_item_id": 560241,
+   "sent_at": "2026-12-14T16:36:17",
+   "url": "https://eojn.hr/tender-eo/125612",
+   "value": 30000.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
