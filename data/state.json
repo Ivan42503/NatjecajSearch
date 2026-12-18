@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-18T09:17:08",
+ "last_run": "2026-12-18T16:03:08",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -156,6 +156,9 @@
   "change:253004": {
    "sent_at": "2026-12-12T04:20:05"
   },
+  "change:257799": {
+   "sent_at": "2026-12-18T16:03:08"
+  },
   "consultation:103593": {
    "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
    "plan_item_id": 555705,
@@ -276,6 +279,9 @@
   },
   "rejected:consultation:121648": {
    "sent_at": "2026-12-04T15:44:33"
+  },
+  "rejected:consultation:121731": {
+   "sent_at": "2026-12-18T16:03:08"
   },
   "rejected:consultation:121756": {
    "sent_at": "2026-12-10T05:06:47"
@@ -624,6 +630,9 @@
   },
   "rejected:tender:127815": {
    "sent_at": "2026-12-18T09:17:08"
+  },
+  "rejected:tender:128230": {
+   "sent_at": "2026-12-18T16:03:08"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -1320,6 +1329,16 @@
    "url": "https://eojn.hr/tender-eo/122068",
    "value": 100000.0
   },
+  "tender:122314": {
+   "body": "MINISTARSTVO ZDRAVSTVA, Grad Zagreb",
+   "followed": false,
+   "message_id": 172,
+   "name": "Održavanje i nadogradnja sustava praćenja ishoda liječenja vanbolničkih pacijenata s naglaskom na kronične pacijente u javnim ljekarnama C5.1. R4-I5",
+   "plan_item_id": 449666,
+   "sent_at": "2026-12-18T16:03:08",
+   "url": "https://eojn.hr/tender-eo/122314",
+   "value": 37600.0
+  },
   "tender:122473": {
    "body": "HRVATSKI ZAVOD ZA MIROVINSKO OSIGURANJE, Zagreb",
    "followed": false,
@@ -1579,6 +1598,36 @@
    "sent_at": "2026-12-17T13:55:39",
    "url": "https://eojn.hr/tender-eo/126425",
    "value": 30000.0
+  },
+  "tender:127669": {
+   "body": "HRVATSKI ZAVOD ZA MIROVINSKO OSIGURANJE, Zagreb",
+   "followed": false,
+   "message_id": 173,
+   "name": "Usluga održavanja sustava za upravljanje identitetima (MIM)",
+   "plan_item_id": 435204,
+   "sent_at": "2026-12-18T16:03:08",
+   "url": "https://eojn.hr/tender-eo/127669",
+   "value": 31000.0
+  },
+  "tender:127847": {
+   "body": "HRT, Grad Zagreb",
+   "followed": false,
+   "message_id": 174,
+   "name": "Programski paket za izradu nacrta_14918",
+   "plan_item_id": 372372,
+   "sent_at": "2026-12-18T16:03:08",
+   "url": "https://eojn.hr/tender-eo/127847",
+   "value": 1000.0
+  },
+  "tender:128350": {
+   "body": "KOMUNALAC d.o.o., Samobor",
+   "followed": false,
+   "message_id": 171,
+   "name": "Usluga održavanja računalne aplikacije (održavanje poslovno-informacijskog sustava Libusoft SPI)",
+   "plan_item_id": 578280,
+   "sent_at": "2026-12-18T16:03:08",
+   "url": "https://eojn.hr/tender-eo/128350",
+   "value": 38100.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
