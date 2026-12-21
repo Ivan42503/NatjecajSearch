@@ -1,7 +1,7 @@
 {
- "alert_sent": true,
+ "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-21T06:28:42",
+ "last_run": "2026-12-21T23:35:33",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -159,6 +159,9 @@
   "change:257799": {
    "sent_at": "2026-12-18T16:03:08"
   },
+  "change:258555": {
+   "sent_at": "2026-12-21T23:35:33"
+  },
   "consultation:103593": {
    "name": "Nadogradnja modula Informacijskog sustava prostornog uređenja eGrađevinski dnevnik i eGrađevinska dozvola",
    "plan_item_id": 555705,
@@ -259,11 +262,17 @@
   "rejected:consultation:115667": {
    "sent_at": "2026-11-16T21:59:37"
   },
+  "rejected:consultation:116808": {
+   "sent_at": "2026-12-21T23:35:33"
+  },
   "rejected:consultation:117460": {
    "sent_at": "2026-12-11T11:12:12"
   },
   "rejected:consultation:118078": {
    "sent_at": "2026-11-27T15:59:53"
+  },
+  "rejected:consultation:118181": {
+   "sent_at": "2026-12-21T23:35:33"
   },
   "rejected:consultation:118731": {
    "sent_at": "2026-11-27T15:59:53"
@@ -318,6 +327,18 @@
   },
   "rejected:consultation:125952": {
    "sent_at": "2026-12-17T13:55:39"
+  },
+  "rejected:consultation:126329": {
+   "sent_at": "2026-12-21T23:35:33"
+  },
+  "rejected:consultation:126477": {
+   "sent_at": "2026-12-21T23:35:33"
+  },
+  "rejected:consultation:128606": {
+   "sent_at": "2026-12-21T23:35:33"
+  },
+  "rejected:consultation:128719": {
+   "sent_at": "2026-12-21T23:35:33"
   },
   "rejected:tender:100216": {
    "sent_at": "2026-12-04T06:54:27"
@@ -1647,6 +1668,26 @@
    "sent_at": "2026-12-21T16:02:07",
    "url": "https://eojn.hr/tender-eo/128583",
    "value": 30000.0
+  },
+  "tender:128755": {
+   "body": "GRADSKA PLINARA ZAGREB d.o.o., Grad Zagreb",
+   "followed": false,
+   "message_id": 178,
+   "name": "ODRŽAVANJE AKTIVNE I PASIVNE MREŽNE OPREME I ITANIUM SERVERA",
+   "plan_item_id": 550131,
+   "sent_at": "2026-12-21T23:35:33",
+   "url": "https://eojn.hr/tender-eo/128755",
+   "value": 9500.0
+  },
+  "tender:128795": {
+   "body": "GRAD RIJEKA, Rijeka",
+   "followed": false,
+   "message_id": 177,
+   "name": "Održavanje i nadogradnja Geomedia licenci za 2027. – ponovljeni postupak",
+   "plan_item_id": null,
+   "sent_at": "2026-12-21T23:35:33",
+   "url": "https://eojn.hr/tender-eo/128795",
+   "value": 32800.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
