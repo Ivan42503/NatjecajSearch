@@ -1,5 +1,5 @@
 {
- "alert_sent": false,
+ "alert_sent": true,
  "initialized": true,
  "last_run": "2026-12-21T06:28:42",
  "sent": {
@@ -1637,6 +1637,16 @@
    "sent_at": "2026-12-18T16:03:08",
    "url": "https://eojn.hr/tender-eo/128350",
    "value": 38100.0
+  },
+  "tender:128583": {
+   "body": "VARAŽDINSKA ŽUPANIJA, Varaždin",
+   "followed": false,
+   "message_id": 175,
+   "name": "Nabava unificiranog rješenja koje uključuje Office paket i Antivirusno rješenje",
+   "plan_item_id": 556400,
+   "sent_at": "2026-12-21T16:02:07",
+   "url": "https://eojn.hr/tender-eo/128583",
+   "value": 30000.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
