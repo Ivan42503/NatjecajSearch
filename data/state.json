@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-23T06:54:30",
+ "last_run": "2026-12-23T14:39:30",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -601,6 +601,9 @@
   "rejected:tender:118565": {
    "sent_at": "2026-11-26T23:18:33"
   },
+  "rejected:tender:118826": {
+   "sent_at": "2026-12-23T14:39:30"
+  },
   "rejected:tender:118845": {
    "sent_at": "2026-11-27T15:59:53"
   },
@@ -684,6 +687,9 @@
   },
   "rejected:tender:129184": {
    "sent_at": "2026-12-23T06:54:30"
+  },
+  "rejected:tender:129523": {
+   "sent_at": "2026-12-23T14:39:30"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -1440,6 +1446,16 @@
    "url": "https://eojn.hr/tender-eo/122559",
    "value": 13600.0
   },
+  "tender:122683": {
+   "body": "PBF Zagreb, Grad Zagreb",
+   "followed": false,
+   "message_id": 188,
+   "name": "Information management system (LIMS) with intergrated client - DIGIT RC -",
+   "plan_item_id": 487567,
+   "sent_at": "2026-12-23T14:39:30",
+   "url": "https://eojn.hr/tender-eo/122683",
+   "value": 32000.0
+  },
   "tender:122757": {
    "body": "MINISTARSTVO PRAVOSUĐA, UPRAVE I DIGITALNE TRANSFORMACIJE, Grad Zagreb",
    "followed": false,
@@ -1779,6 +1795,26 @@
    "sent_at": "2026-12-22T20:15:23",
    "url": "https://eojn.hr/tender-eo/129163",
    "value": 28000.0
+  },
+  "tender:129420": {
+   "body": "Hrvatske autoceste d.o.o., Grad Zagreb",
+   "followed": false,
+   "message_id": 187,
+   "name": "Implementacija sustava za upravljanje pristupom s ovlastima PAM",
+   "plan_item_id": 420548,
+   "sent_at": "2026-12-23T14:39:30",
+   "url": "https://eojn.hr/tender-eo/129420",
+   "value": 93000.0
+  },
+  "tender:129430": {
+   "body": "GRAD RIJEKA, Rijeka",
+   "followed": false,
+   "message_id": 189,
+   "name": "Održavanje softvera za dokumentacijski sustav (DMS) za 2027. - ponovljeni postupak",
+   "plan_item_id": null,
+   "sent_at": "2026-12-23T14:39:30",
+   "url": "https://eojn.hr/tender-eo/129430",
+   "value": 8000.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
