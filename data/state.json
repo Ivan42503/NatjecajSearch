@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-23T14:39:30",
+ "last_run": "2026-12-23T20:56:16",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -210,6 +210,26 @@
    "sent_at": "2026-11-20T04:08:21",
    "url": "https://eojn.hr/prior-consultation-eo/115778",
    "value": 496460.0
+  },
+  "consultation:129687": {
+   "body": "HRVATSKI ZAVOD ZA ZAPOŠLJAVANJE, Grad Zagreb",
+   "followed": false,
+   "message_id": 191,
+   "name": "Nabava usluge održavanja i podrške LMS sustava za e-učenje Moodle",
+   "plan_item_id": 579634,
+   "sent_at": "2026-12-23T20:56:16",
+   "url": "https://eojn.hr/prior-consultation-eo/129687",
+   "value": 72000.0
+  },
+  "consultation:129747": {
+   "body": "Hrvatske ceste d.o.o., Grad Zagreb",
+   "followed": false,
+   "message_id": 190,
+   "name": "Aplikativno rješenje za poboljšanje poslovnih procesa primjenom umjetne inteligencije",
+   "plan_item_id": 382497,
+   "sent_at": "2026-12-23T20:56:16",
+   "url": "https://eojn.hr/prior-consultation-eo/129747",
+   "value": 250000.0
   },
   "rejected:consultation:100148": {
    "sent_at": "2026-11-05T20:58:43"
@@ -688,8 +708,14 @@
   "rejected:tender:129184": {
    "sent_at": "2026-12-23T06:54:30"
   },
+  "rejected:tender:129471": {
+   "sent_at": "2026-12-23T20:56:16"
+  },
   "rejected:tender:129523": {
    "sent_at": "2026-12-23T14:39:30"
+  },
+  "rejected:tender:129707": {
+   "sent_at": "2026-12-23T20:56:16"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
