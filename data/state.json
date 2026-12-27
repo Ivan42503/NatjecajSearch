@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-26T22:44:54",
+ "last_run": "2026-12-27T02:28:17",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -729,8 +729,14 @@
   "rejected:tender:129727": {
    "sent_at": "2026-12-24T07:07:29"
   },
+  "rejected:tender:129822": {
+   "sent_at": "2026-12-27T02:28:17"
+  },
   "rejected:tender:129826": {
    "sent_at": "2026-12-24T14:44:55"
+  },
+  "rejected:tender:129829": {
+   "sent_at": "2026-12-27T02:28:17"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -1756,6 +1762,16 @@
    "sent_at": "2026-12-18T16:03:08",
    "url": "https://eojn.hr/tender-eo/127847",
    "value": 1000.0
+  },
+  "tender:128195": {
+   "body": "KLINIKA ZA INFEKTIVNE BOLESTI DR. FRAN MIHALJEVIĆ, Grad Zagreb",
+   "followed": false,
+   "message_id": 197,
+   "name": "Implementacija sustava fizičke i okolišne zaštite kritične IT infrastrukture CyberSecCroHealth",
+   "plan_item_id": 565907,
+   "sent_at": "2026-12-27T02:28:17",
+   "url": "https://eojn.hr/tender-eo/128195",
+   "value": 59000.0
   },
   "tender:128311": {
    "body": "PROMET d.o.o., Split",
