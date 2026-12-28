@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-28T09:01:53",
+ "last_run": "2026-12-28T19:57:43",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -1733,6 +1733,16 @@
    "url": "https://eojn.hr/tender-eo/126216",
    "value": 45000.0
   },
+  "tender:126271": {
+   "body": "HRVATSKA AGENCIJA ZA NADZOR FINANCIJSKIH USLUGA, Grad Zagreb",
+   "followed": false,
+   "message_id": 199,
+   "name": "Implementacija sustava za upravljanje Kolegijima i sjednicama",
+   "plan_item_id": 562875,
+   "sent_at": "2026-12-28T19:57:43",
+   "url": "https://eojn.hr/tender-eo/126271",
+   "value": 49000.0
+  },
   "tender:126425": {
    "body": "GKP ČAKOM d.o.o., Čakovec",
    "followed": false,
@@ -1883,6 +1893,16 @@
    "url": "https://eojn.hr/tender-eo/129430",
    "value": 8000.0
   },
+  "tender:129757": {
+   "body": "HRT, Grad Zagreb",
+   "followed": false,
+   "message_id": 202,
+   "name": "Prijevozne usluge teretnih vozila_15779",
+   "plan_item_id": null,
+   "sent_at": "2026-12-28T19:57:43",
+   "url": "https://eojn.hr/tender-eo/129757",
+   "value": 32499.88
+  },
   "tender:129823": {
    "body": "Hrvatska agencija za poljoprivredu i hranu, Osijek",
    "followed": false,
@@ -1922,6 +1942,46 @@
    "sent_at": "2026-12-24T14:44:55",
    "url": "https://eojn.hr/tender-eo/129961",
    "value": 40000.0
+  },
+  "tender:130068": {
+   "body": "Ministarstvo financija, Carinska uprava, Zagreb",
+   "followed": false,
+   "message_id": 201,
+   "name": "Nadogradnja sustava za praćenje informatičke opreme",
+   "plan_item_id": 406949,
+   "sent_at": "2026-12-28T19:57:43",
+   "url": "https://eojn.hr/tender-eo/130068",
+   "value": 58000.0
+  },
+  "tender:130088": {
+   "body": "Hrvatska kontrola zračne plovidbe d.o.o., Velika Gorica",
+   "followed": false,
+   "message_id": 203,
+   "name": "Usluge konzultacija na području implementacije Copilot-a i AI Security-a",
+   "plan_item_id": 569326,
+   "sent_at": "2026-12-28T19:57:43",
+   "url": "https://eojn.hr/tender-eo/130088",
+   "value": 25000.0
+  },
+  "tender:130132": {
+   "body": "SVEUČILIŠTE U ZAGREBU GEODETSKI FAKULTET, Grad Zagreb",
+   "followed": false,
+   "message_id": 198,
+   "name": "MULTIFUNKCIONALNA SOFTVERSKA PLATFORMA",
+   "plan_item_id": 574922,
+   "sent_at": "2026-12-28T19:57:43",
+   "url": "https://eojn.hr/tender-eo/130132",
+   "value": 45000.0
+  },
+  "tender:130173": {
+   "body": "FINA, Grad Zagreb",
+   "followed": false,
+   "message_id": 200,
+   "name": "Usluge integracije i korištenja platforme IBM Watsonx Orchestrate",
+   "plan_item_id": 585164,
+   "sent_at": "2026-12-28T19:57:43",
+   "url": "https://eojn.hr/tender-eo/130173",
+   "value": 26500.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
