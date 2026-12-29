@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-29T11:51:27",
+ "last_run": "2026-12-29T19:47:30",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -1163,6 +1163,16 @@
    "url": "https://eojn.hr/tender-eo/112447",
    "value": 80000.0
   },
+  "tender:112758": {
+   "body": "HEP d.d., Grad Zagreb",
+   "followed": false,
+   "message_id": 207,
+   "name": "Rješenje za upravljanje digitalnim certifikatima",
+   "plan_item_id": 549398,
+   "sent_at": "2026-12-29T19:47:30",
+   "url": "https://eojn.hr/tender-eo/112758",
+   "value": 100000.0
+  },
   "tender:114855": {
    "body": "GRAD RIJEKA, Rijeka",
    "followed": false,
@@ -1913,6 +1923,16 @@
    "url": "https://eojn.hr/tender-eo/129823",
    "value": 26500.0
   },
+  "tender:129881": {
+   "body": "HRVATSKA AKADEMSKA I ISTRAŽIVAČKA MREŽA CARNet, Grad Zagreb",
+   "followed": false,
+   "message_id": 205,
+   "name": "Održavanje i nadogradnja sustava za administraciju učeničkih domova",
+   "plan_item_id": 371264,
+   "sent_at": "2026-12-29T19:47:30",
+   "url": "https://eojn.hr/tender-eo/129881",
+   "value": 100000.0
+  },
   "tender:129892": {
    "body": "LUČKA UPRAVA SPLIT, Split",
    "followed": false,
@@ -1963,6 +1983,16 @@
    "url": "https://eojn.hr/tender-eo/130068",
    "value": 58000.0
   },
+  "tender:130087": {
+   "body": "NARODNE NOVINE d.d., Zagreb",
+   "followed": false,
+   "message_id": 206,
+   "name": "Nabava rješenja za jedinstveno POS kartično plaćanje",
+   "plan_item_id": 458952,
+   "sent_at": "2026-12-29T19:47:30",
+   "url": "https://eojn.hr/tender-eo/130087",
+   "value": 40000.0
+  },
   "tender:130088": {
    "body": "Hrvatska kontrola zračne plovidbe d.o.o., Velika Gorica",
    "followed": false,
@@ -1992,6 +2022,16 @@
    "sent_at": "2026-12-28T19:57:43",
    "url": "https://eojn.hr/tender-eo/130173",
    "value": 26500.0
+  },
+  "tender:130544": {
+   "body": "Ministarstvo financija, Carinska uprava, Zagreb",
+   "followed": false,
+   "message_id": 208,
+   "name": "Održavanje SEED sustava za razmjenu podataka sa Bosnom i Hercegovinom  i Crnom Gorom",
+   "plan_item_id": 537286,
+   "sent_at": "2026-12-29T19:47:30",
+   "url": "https://eojn.hr/tender-eo/130544",
+   "value": 48500.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
