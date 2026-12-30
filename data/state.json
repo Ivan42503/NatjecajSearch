@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-30T01:33:52",
+ "last_run": "2026-12-30T08:52:47",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -737,6 +737,12 @@
   },
   "rejected:tender:129829": {
    "sent_at": "2026-12-27T02:28:17"
+  },
+  "rejected:tender:130414": {
+   "sent_at": "2026-12-30T08:52:47"
+  },
+  "rejected:tender:130547": {
+   "sent_at": "2026-12-30T08:52:47"
   },
   "rejected:tender:99091": {
    "sent_at": "2026-11-05T20:58:43"
@@ -1503,6 +1509,16 @@
    "url": "https://eojn.hr/tender-eo/122559",
    "value": 13600.0
   },
+  "tender:122649": {
+   "body": "HEP d.d., Grad Zagreb",
+   "followed": false,
+   "message_id": 210,
+   "name": "Analiza i izračun stopa očekivanih kreditnih gubitaka sukladno MSFI 9",
+   "plan_item_id": 565871,
+   "sent_at": "2026-12-30T08:52:47",
+   "url": "https://eojn.hr/tender-eo/122649",
+   "value": 28500.0
+  },
   "tender:122683": {
    "body": "PBF Zagreb, Grad Zagreb",
    "followed": false,
@@ -2032,6 +2048,16 @@
    "sent_at": "2026-12-29T19:47:30",
    "url": "https://eojn.hr/tender-eo/130544",
    "value": 48500.0
+  },
+  "tender:130715": {
+   "body": "KD VODOVOD I KANALIZACIJA d. o. o., Rijeka",
+   "followed": false,
+   "message_id": 209,
+   "name": "Usluga održavanja programa - informacijskih podsustava",
+   "plan_item_id": null,
+   "sent_at": "2026-12-30T08:52:47",
+   "url": "https://eojn.hr/tender-eo/130715",
+   "value": 44500.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
