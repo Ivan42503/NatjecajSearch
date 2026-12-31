@@ -1,7 +1,7 @@
 {
  "alert_sent": false,
  "initialized": true,
- "last_run": "2026-12-31T11:43:56",
+ "last_run": "2026-12-31T19:40:49",
  "sent": {
   "change:224710": {
    "sent_at": "2026-10-30T21:09:56"
@@ -2233,6 +2233,16 @@
    "sent_at": "2026-12-31T11:43:56",
    "url": "https://eojn.hr/tender-eo/131168",
    "value": 26000.0
+  },
+  "tender:131266": {
+   "body": "GRAD NOVA GRADIŠKA, Nova Gradiška",
+   "followed": false,
+   "message_id": 224,
+   "name": "Održavanje SPI u 2027.godini",
+   "plan_item_id": 619702,
+   "sent_at": "2026-12-31T19:40:49",
+   "url": "https://eojn.hr/tender-eo/131266",
+   "value": 39000.0
   },
   "tender:91604": {
    "name": "Razvoj mrežnih usluga za distribuciju podataka",
